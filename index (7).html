@@ -1,0 +1,801 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#101825">
+<title>Crypto Entry Browser v6</title>
+<style>
+:root{--bg:#0a101a;--panel:#111b29;--line:#24344a;--muted:#94a6bf;--text:#e5edf8;--green:#38d6a5;--red:#f16f81;--gold:#f0ba65;--cyan:#76b7ff;--shadow:0 12px 28px #0003;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--text);background:var(--bg);font-size:15px}*{box-sizing:border-box}body{margin:0}main{max-width:1420px;margin:auto;padding:22px clamp(12px,3vw,32px) 44px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}h1{font-size:clamp(23px,3vw,32px);letter-spacing:-.7px;margin:0;font-weight:780}.sub{color:var(--muted);font-size:13px;margin-top:5px}.status{border:1px solid var(--line);border-radius:100px;padding:8px 12px;color:var(--muted);font-size:12px;white-space:normal}.status.good{color:var(--green);border-color:#296850}.status.bad{color:var(--red);border-color:#753b4a}section,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);margin-bottom:15px}h2{font-size:17px;margin:0 0 13px}h3{font-size:15px;margin:14px 0 10px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}button,input,select{font:inherit;color:var(--text);background:#0c1522;border:1px solid #314258;border-radius:9px;min-height:44px;padding:9px 12px}button{cursor:pointer;font-weight:690;transition:background .14s,border-color .14s}button:hover{background:#1b2c42;border-color:#6689b5}button:disabled{opacity:.5;cursor:wait}button.primary{background:#36cfa4;border-color:#36cfa4;color:#09251e}button.primary:hover{background:#60e9c0}button.secondary{background:#1b2c40}input,select{width:100%}input[type=checkbox]{width:20px;min-height:20px;margin:0;accent-color:var(--green)}.controls{display:grid;grid-template-columns:1fr 1.15fr 1.2fr auto;gap:12px;align-items:end}.tabs{display:flex;gap:6px;margin:0 0 15px;overflow:auto}.tabs button{background:transparent;border-color:transparent;color:var(--muted);white-space:nowrap;flex:1;border-radius:10px}.tabs button.active{background:#17263a;color:var(--text);border-color:#39516f}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{min-width:0;border:1px solid var(--line);border-radius:11px;padding:13px;background:#0d1724}.metric small{color:var(--muted);font-size:11px;display:block;margin-bottom:8px}.metric strong{font-size:clamp(16px,2.4vw,23px);letter-spacing:-.4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric strong.up,.up{color:var(--green)}.metric strong.down,.down{color:var(--red)}.metric strong.warn,.warn{color:var(--gold)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}.small{font-size:12px;color:var(--muted);line-height:1.6}.notice{font-size:13px;line-height:1.6;padding:12px 14px;border-radius:10px;border-left:3px solid var(--cyan);background:#122236;margin:12px 0}.notice.error{border-color:var(--red);background:#301c29}.notice.ok{border-color:var(--green);background:#102d29}.notice.warn{border-color:var(--gold);background:#2b251c}.chip{border-radius:7px;padding:6px 9px;background:#20364d;font-size:12px;margin-right:5px;display:inline-block;margin-bottom:4px}.chip.up{background:#143b32}.chip.down{background:#402431}.hidden{display:none!important}canvas{width:100%;display:block;height:460px;background:#0a1320;border-radius:12px}.charthead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}.charthead h2{margin:0}.charthead button{min-height:36px;padding:7px 12px}.activeTf{border-color:#4d8bd3;color:var(--cyan);background:#193554}.tablewrap{overflow-x:auto;max-height:620px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}thead{position:sticky;top:0;background:#18283b}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #25344a}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}tr[data-symbol]{cursor:pointer}tr[data-symbol]:hover{background:#1d324a}details summary{cursor:pointer;font-weight:710;padding:4px 0}details .settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:15px}.checkbox{display:flex;gap:8px;align-items:center;margin:5px 0;color:var(--text)}.split{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.split>section{min-width:0}progress{width:100%;height:12px;accent-color:var(--green)}footer{color:var(--muted);font-size:12px;line-height:1.6;padding:4px 0}a{color:var(--cyan)}.empty{padding:38px 14px;text-align:center;color:var(--muted)}.risknote{font-size:12px;color:var(--muted);margin:10px 0}.tag{font-size:10px;font-weight:700;color:var(--cyan);letter-spacing:.5px}.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:800px){main{padding:15px 12px 30px}.controls{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}details .settings{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:0}canvas{height:390px}.risk-grid{grid-template-columns:1fr 1fr}section,.panel{padding:13px}header{align-items:flex-start}.status{max-width:120px;font-size:11px}.tabs{gap:3px}.tabs button{padding:8px 9px;font-size:13px}}
+@media(max-width:420px){.controls{grid-template-columns:1fr 1fr}.controls button{width:100%}.metric{padding:10px}.risk-grid{grid-template-columns:1fr}.status{max-width:102px}canvas{height:340px}}
+[hidden]{display:none!important}
+#guard{border-left:4px solid var(--green)}
+#guard.block{border-color:var(--red)}
+#guard a,.kicker{color:var(--cyan)}
+.kicker{font-size:11px;letter-spacing:1.4px}
+#guard h2,#desk h2{margin:6px 0}
+#guard .small,#desk .small{line-height:1.65;margin-top:7px}
+#guard details,#desk details{margin:10px 0;font-size:13px;color:var(--muted)}
+#guard .row{margin-top:10px}
+#settle input,#settle select{width:135px}
+#streak{font-weight:700;font-variant-numeric:tabular-nums}
+#streak i{display:inline-block;margin-left:6px;width:18px;height:7px;border-radius:5px;background:var(--line)}
+#streak i.lost{background:var(--red)}
+#pause{color:var(--red)}
+.split,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields{gap:10px;margin-top:9px}
+.fields label{margin:0;min-width:0}
+.fields input,.fields select{margin-top:5px;font-size:16px;min-width:0}
+.ticket{background:var(--bg);padding:16px;border-radius:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#units{display:block;font-size:clamp(26px,4vw,42px);margin:6px 0;color:var(--cyan)}
+#room{font-weight:700;margin-bottom:10px}
+#breakdown div{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+@media(max-width:740px){.split{grid-template-columns:1fr}#guard .charthead,#desk .charthead{flex-wrap:wrap}#guard button{font-size:13px;padding:10px}}
+#summaryLine,#steps,#pathway{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;color:var(--muted);font-size:13px}
+#summaryLine span,#steps div,#pathway div{border:1px solid var(--line);padding:10px;border-radius:10px;background:var(--bg)}
+#pathway strong,#steps b{display:block;margin-top:6px;font-size:18px}
+#steps{grid-template-columns:repeat(6,1fr)}
+#steps .next{border-color:var(--gold);color:var(--gold)}
+#profile{max-width:240px;margin:10px}
+#guard{padding-bottom:10px}
+@media(max-width:620px){#steps{grid-template-columns:repeat(3,1fr)}#pathway strong{font-size:14px}#summaryLine,#pathway{font-size:11px}#summaryLine span,#pathway div{padding:7px}}
+#manage{margin:12px 0}
+#manage button{margin:12px 0}
+#status{flex-shrink:0;max-width:36%}
+#desk .small{line-height:1.55}
+</style></head><body><main>
+<header><div><h1>Crypto Entry Browser <span class="kicker">V6</span></h1><div class="sub">Binance · 15m 추세 / 5m 진입 · 브라우저 직접 연결</div></div><div id="status" class="status">연결 확인 전</div></header>
+<section id="guard">
+<div class="charthead"><div><b class="kicker">SESSION　/　KST</b><h2 id="phase" role="status">기록 확인 중</h2></div><div id="streak"></div></div>
+<div id="lockInfo" class="small"></div>
+<div class="row" id="journal" hidden>
+<button id="begin">거래 시작</button>
+<button id="record" class="primary">종료 기록</button>
+<button id="pause">24시간 잠금</button>
+</div>
+<div id="manage" class="ticket" hidden>
+<b id="planTitle"></b><p id="stopNow"></p>
+<div class="fields"><label>최근 15m 확정 종가<input type="number" id="lastClose" step="any"></label><label>해당 시점 5m ATR(14)<input type="number" id="lastAtr" step="any"></label></div>
+<button id="tighten">추적 손절 계산 · 저장</button>
+<div class="small" id="trailMsg"></div><div class="small">수동 모의 추적 · 15분마다 종가 ± 3 ATR을 확인하고 유리한 쪽으로만 조입니다. 거래소 주문은 변경되지 않습니다.</div></div>
+<form id="settle" hidden>
+<label for="amount">전량 청산 후 순손익 (USD 환산) · 수수료와 펀딩 포함</label>
+<div class="row"><select id="outcome" required><option value="">결과 선택</option><option value="-1">손실 −</option><option value="1">수익 +</option><option value="liq">강제 청산</option><option value="0">본전</option></select>
+<input type="number" min="0.00000001" step="any" required id="amount" placeholder="절대 금액" inputmode="decimal" aria-label="순손익 절대 금액">
+<button class="primary">기록 확정</button><button type="button" id="cancel">취소</button></div>
+</form>
+<div id="summaryLine"></div>
+<details><summary>휴식 시간 · 거래 기록</summary>
+<label>연속 손실별 휴식<select id="profile"><option value="flex">Flexible</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></label>
+<label>일일 순손실 한도 (USD 환산) · 첫 기록 전 설정<input id="dayCap" type="number" min="0.01" step="0.01" value="7"></label><div id="steps"></div>
+<p class="small">첫 손실부터 설정 고정 · 수익 시 연패 초기화, 본전은 유지합니다. 휴식 후에도 연패 횟수는 유지됩니다. 6연패 이후에는 마지막 단계를 반복합니다. 하루 5회 종료 시 KST 자정까지, 당일 순손실 한도 도달 또는 강제 청산 시 24시간 잠급니다. 거래 시작 후 전량 청산 시 한 번만 기록하세요.</p>
+<div id="recent" class="small"></div></details>
+<div class="small">직접 기록 · 이 브라우저에서만 적용됩니다. Binance 주문은 별도로 차단하세요. <a target="_blank" rel="noopener" href="https://www.binance.com/en/support/faq/detail/ad7fd07f63a64954a6d6e9257d16adcc">Binance Cooling Period ↗</a></div>
+</section>
+<div id="workspace" hidden>
+
+<section aria-label="연결 설정">
+ <div class="controls"><div><label for="market">시장</label><select id="market"><option value="Perp">바이낸스 무기한 선물</option><option value="Spot">USDT 현물</option></select></div>
+ <div><label for="source">데이터</label><select id="source"><option value="live">Binance 공개 API</option><option value="demo">가상 데이터 (테스트)</option><option value="csv">CSV (과거 검증)</option></select></div>
+ <div><label for="symbol">종목</label><input id="symbol" list="symbols" value="SOXLUSDT" autocomplete="off" maxlength="30"><datalist id="symbols"></datalist></div>
+ <button id="connect" class="primary">연결 확인 · 조회</button></div>
+ <div id="filewrap" class="hidden" style="margin-top:12px"><label for="file">CSV: End(UTC 봉 종료), Open, High, Low, Close, Volume, QuoteVolume, TakerBuyQuote</label><input id="file" type="file" accept=".csv,text/csv"></div>
+ <div id="connection" class="notice">Binance 공개 시세 · 주문 및 계좌 미연동 · 조회 버튼으로 시작하세요.</div>
+ <div class="row"><button id="diagnose">API 진단</button><label class="checkbox"><input id="auto" type="checkbox">종목 화면 30초 자동 갱신</label></div>
+ <div id="diag" class="small"></div>
+</section>
+<nav class="tabs" aria-label="화면">
+ <button data-tab="detail" class="active">종목 분석</button><button data-tab="scan">시장 스캔</button><button data-tab="backtest">백테스트</button><button data-tab="help">전략 안내</button>
+</nav>
+<div id="detail">
+ <section><div class="charthead"><div><span class="tag" id="dataLabel">시장 분석</span><h2 id="assetTitle">SOXLUSDT</h2></div><div id="timeLabel" class="small">확정봉 기준</div></div>
+ <div class="grid" id="metrics"><div class="metric"><small>5분 확정 종가</small><strong>—</strong></div><div class="metric"><small>15분 추세</small><strong>—</strong></div><div class="metric"><small>거래량 배수</small><strong>—</strong></div><div class="metric"><small>Taker 매수 비중</small><strong>—</strong></div></div><div id="signals" class="notice">연결을 확인하면 분석을 시작합니다.</div></section>
+<section id="desk">
+<div class="charthead"><div><b class="kicker" id="contract">PERP</b><h2>증거금 110% 손절 · 수량 계산</h2></div><button id="pull">확인된 신호 적용</button></div>
+<div class="split"><div>
+<div class="fields">
+<label>방향<select id="dir"><option value="1">LONG</option><option value="-1">SHORT</option></select></label>
+<label>레버리지 (배)<input type="number" min="2" max="125" step="1" id="lev" value="50"></label>
+<label>평균 진입가<input id="price" type="number" step="any" placeholder="직접 입력"></label>
+<label>계획 총수량 · <span id="unitName"></span><input id="want" type="number" step="any" placeholder="비우면 한도 계산"></label>
+<label>기존 보유 수량<input id="held" type="number" step="any" value="0"></label>
+<label>총 자금 (USD 환산)<input id="wallet" type="number" step="any" value="700"></label>
+<label>청산가 (선택)<input id="liqPrice" type="number" step="any" placeholder="거래소 표시값"></label>
+<label>명목 한도 (USD)<input id="exposure" type="number" value="350" step="any"></label>
+</div>
+<details><summary>비용 가정 · 수량 규칙</summary><div class="fields">
+<label>진입 수수료 (bp)<input id="openFee" type="number" value="4" step="any"></label>
+<label>청산 수수료 (bp)<input id="exitFee" type="number" value="4" step="any"></label>
+<label>편도 슬리피지 (bp)<input id="slipBp" type="number" value="3" step="any"></label></div>
+<p class="small" id="filters"></p><button id="rulesBtn">거래소 규격 갱신</button></details>
+</div>
+<div class="ticket" aria-live="polite"><div class="small">모의 총 보유 상한 · 당일 손실 및 명목 한도 반영</div>
+<strong id="units">—</strong><div id="room"></div><div id="breakdown"></div><p id="hint" class="small"></p></div></div>
+<div class="small" id="snapshot"></div>
+<div class="notice warn">교차 모의 계산 · 최초 증거금의 110%는 비용 전 가격 손실 기준입니다. 청산이 먼저 발생할 수 있습니다. 청산가·레버리지 한도·실제 수수료를 직접 확인하세요. 펀딩·갭·다른 포지션은 제외합니다. 주문은 전송하지 않습니다.</div>
+<div class="small">상단 종목을 변경하면 수량 단위가 바뀝니다. 선형은 기초자산 수량, COIN-M은 계약 수입니다. USD·USDT·USDC는 1:1 환산 가정입니다. 추가 진입은 변경 후 예상 평단과 총수량을 입력하세요.</div>
+</section>
+ <section><div class="charthead"><h2>가격 및 진입 패턴</h2><div class="row"><button id="tf5" class="activeTf">5m</button><button id="tf15">15m</button><button id="downloadData">데이터 CSV</button></div></div><canvas id="chart" aria-label="가격 캔들 및 EMA, 거래량, CVD"></canvas><div class="small" style="margin-top:8px">EMA3 (15m) <span style="color:#f6a4d0">━</span> EMA9 <span style="color:#f0ba65">━</span> EMA21 <span style="color:#76b7ff">━</span> EMA50 <span style="color:#b39afc">━</span> 피벗 <span style="color:#94a6bf">┄</span> · ▲ Long / ▼ Short · 시간 KST</div></section>
+ <section><h2>체결 흐름 및 선물 데이터</h2><div class="grid" id="context"><div class="metric"><small>ATR(5m)</small><strong>—</strong></div><div class="metric"><small>RSI(14)</small><strong>—</strong></div><div class="metric"><small>최근 12봉 CVD 변화</small><strong>—</strong></div><div class="metric"><small>스프레드</small><strong>—</strong></div></div><div class="small" id="contextNote"></div></section>
+ <section id="legacy"><h2>진입 위험 계산기</h2><div class="risk-grid"><div><label for="side">방향</label><select id="side"><option value="1">LONG</option><option value="-1">SHORT</option></select></div><div><label for="budget">허용 예상 손실 (USDT)</label><input type="number" id="budget" min="0" step="1" value="0"></div><div><label for="equity">총 자금 (선택, USDT)</label><input type="number" id="equity" min="0" step="1" value="0"></div></div><div id="risk" class="notice">가격 데이터가 필요합니다.</div><div class="small">계산값은 가상 손절 체결 기준입니다. 실제 호가, 청산 조건, 펀딩, 증거금 한도와 주문 단위는 별도로 확인해야 합니다.</div></section>
+</div>
+<div id="scan" class="hidden">
+ <section><h2>시장 진입 후보 검색 · 선형 / 현물</h2><div class="controls"><div><label for="scanCount">거래대금 상위 종목 수</label><select id="scanCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div><div><label for="turnover">24시간 최소 거래대금 (백만 USDT)</label><input type="number" id="turnover" min="0" step="1" value="20"></div><div><label for="custom">직접 종목 목록 (선택)</label><input id="custom" placeholder="SOXLUSDT,ETHUSDT"></div><button id="scanBtn" class="primary">스캔 실행</button></div><p class="small">상장 중인 USDT 종목 중 선택 범위를 조회합니다. 최대 30개. 자동 시장 전체 스캔은 실행하지 않습니다.</p><progress id="scanProgress" value="0" max="1" class="hidden"></progress><div id="scanStatus" class="small"></div></section>
+ <section><div class="charthead"><h2>검색 결과</h2><div class="row"><label class="checkbox"><input id="onlyCandidates" type="checkbox">후보만</label><button id="downloadScan">CSV</button></div></div><div id="scanMetrics" class="grid"></div><div id="scanTable" class="tablewrap"><div class="empty">스캔을 실행하세요.</div></div></section>
+</div>
+<div id="backtest" class="hidden">
+ <section><h2>신호 검증 · 손절 비교</h2><div class="fields"><label>비교 레버리지 (배)<input id="btLev" type="number" min="2" max="125" value="50"></label><label>CSV 가격 틱 (선택)<input id="btTick" type="number" step="any" placeholder="미입력 시 이론 가격"></label></div><p class="small">선형 무기한 전용 · 동일 신호·다음 봉 시가·기존 목표가 고정. 구조 손절과 최초 증거금 110% 손절 비교. 방향별 같은 봉의 신호는 한 번만 집계하고 중복 보유는 허용합니다. 15분 뒤 미청산 순손실 중 최종 순이익 전환 건수를 계산합니다. 평균은 거래당 명목액 기준입니다. PF는 양의 수익률 합계 ÷ 음의 수익률 합계 절댓값입니다. 펀딩·청산·호가 필터는 제외합니다.</p><div id="paired" class="tablewrap"></div><div id="studyInfo" class="small"></div></section><section><h2>전략별 독립 백테스트</h2><div class="row"><div class="grow"><label for="days">기간 (실제 API)</label><select id="days"><option>3</option><option selected>7</option><option>14</option><option>30</option></select></div><button class="primary" id="btBtn" style="margin-top:17px">백테스트 실행</button></div><div id="btStatus" class="small" style="margin-top:10px">신호 다음 봉 시가, 구조 손절, 목표 R, 시간 청산. 비용 가정 포함.</div></section>
+ <section><div class="charthead"><h2>기존 구조 손절 · 전략 비교</h2><button id="downloadBT">전체 거래 CSV</button></div><div id="btTable" class="tablewrap"><div class="empty">백테스트를 실행하세요.</div></div>
+ <div id="tradesWrap" class="hidden"><h3>거래 내역</h3><div id="tradeTable" class="tablewrap"></div></div><p class="small">거래 일지의 휴식·일일 한도·수량·수동 추적 손절은 백테스트에 미적용입니다. 전략·방향은 별개로 계산합니다. 합계 R은 레버리지 수익률이 아닙니다. 강제 청산·펀딩·역사적 호가·실제 체결 비용은 반영하지 않으며 누락 거래는 제외합니다.</p></section>
+</div>
+<div id="help" class="hidden"><section><h2>전략 규칙</h2><p><b>15분봉 방향</b> — 확정 5분봉 3개 집계, EMA9/21/50 정·역배열 및 EMA21 기울기. EMA3/9 교차는 독립 실험 전략.</p><p><b>눌림목 재개</b> — EMA21 접근 후 EMA9와 직전 고가/저가 재돌파.</p><p><b>수축 돌파</b> — 선행 움직임, 이전 박스권 후반 범위 축소 및 종가 돌파.</p><p><b>추세 지속</b> — EMA9 얕은 조정, EMA21 유지, 직전 3봉 극값 돌파.</p><p><b>공통 필터</b> — 거래량, Taker 방향, EMA 이격, 구조적 손절 거리, 연속 유효 봉.</p><p class="small">5분봉 및 15분봉은 확정된 시점 이후에만 사용합니다. 진행 중 봉은 제외하며 누락 봉은 채우지 않습니다. Spot은 LONG만 분석. OI·펀딩·호가는 최신 참고 데이터이고 역사적 백테스트에는 사용하지 않습니다.</p><p><b>API 이용</b> — 사용자 브라우저에서 공식 공개 API로 직접 요청합니다. 403/451이나 418/429 오류가 발생하면 중단합니다. 인증 정보·프록시·지역 제한 우회 기능은 없습니다.</p><p class="small"><a href="https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data" target="_blank" rel="noopener">Binance 선물 API 문서</a> · <a href="https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market" target="_blank" rel="noopener">현물 API 문서</a></p></section></div>
+<section><details id="config"><summary>전략 및 비용 설정</summary><p class="small">기본값은 검증되지 않은 연구용 가설입니다. 변경 후 종목 분석·스캔·백테스트를 다시 실행하세요.</p><div class="settings" id="settings"></div><div class="row" style="margin-top:15px"><button id="resetCfg">기본값 복원</button><button id="applyCfg" class="primary">설정 적용</button></div><div id="cfgStatus" class="small"></div></details></section>
+</div><footer>시장 데이터 분석 도구 · 주문 및 계좌 연동 없음 · 확정봉 기반 · 투자 성과 및 손절 체결 보장 없음</footer>
+</main><script>
+/* Browser-only pure strategy engine. UTC timestamp is the candle END. */
+const Engine=(()=>{
+ const M5=300000,M15=900000,keys=['Pullback','Breakout','Continuation','Cross39'],names={Pullback:'눌림목 재개',Breakout:'수축 돌파',Continuation:'추세 지속',Cross39:'EMA 3/9 교차'};
+ const defaults={box:12,contraction:.90,minVol:1.3,minTaker:.53,useFlow:true,maxExtension:.65,maxEma:2,minStop:.45,maxStop:2.5,maxPct:1.2,impulse:1,rr:2,fee:5,slip:3,hold:24,spread:5};
+ const finite=Number.isFinite;
+ const empty=t=>({t,o:NaN,h:NaN,l:NaN,c:NaN,v:NaN,q:NaN,b:NaN});
+ function regularize(rows,asof=Infinity){
+  const m=new Map();
+  for(const r of rows){
+   const t=Number(r.t), o=Number(r.o),h=Number(r.h),l=Number(r.l),c=Number(r.c),v=Number(r.v);
+   if(!finite(t)||t%M5||t>asof||![o,h,l,c,v].every(finite)||Math.min(o,h,l,c)<=0||v<0||h<Math.max(o,l,c)||l>Math.min(o,h,c))continue;
+   let q=r.q===null||r.q===''||r.q===undefined?NaN:Number(r.q),b=r.b===null||r.b===''||r.b===undefined?NaN:Number(r.b);
+   if(q<0)q=NaN;if(b<0||b>q||!finite(q))b=NaN;
+   m.set(t,{t,o,h,l,c,v,q,b});
+  }
+  if(!m.size)return [];
+  const times=[...m.keys()].sort((a,b)=>a-b),a=times[0],z=times.at(-1);
+  if((z-a)/M5>100000)throw Error('데이터 범위가 너무 큽니다 (최대 100,000봉).');
+  const out=[];for(let t=a;t<=z;t+=M5)out.push(m.get(t)||empty(t));return out;
+ }
+ function parseKlines(raw,asof){
+  return regularize(raw.filter(r=>Array.isArray(r)&&Number(r[0])%M5===0&&Number(r[6])+1-Number(r[0])===M5)
+   .map(r=>({t:Number(r[6])+1,o:r[1],h:r[2],l:r[3],c:r[4],v:r[5],q:r[7],b:r[10]})),asof);
+ }
+ function aggregate15(rows){
+  if(!rows.length)return [];
+  const map=new Map();
+  for(const r of rows){const t=Math.ceil(r.t/M15)*M15;if(!map.has(t))map.set(t,[]);map.get(t).push(r)}
+  const out=[];
+  for(const [t,a] of map){
+   if(t>rows.at(-1).t)continue;
+   if(a.length!==3||a[0].t!==t-2*M5||a[1].t!==t-M5||a[2].t!==t||a.some(r=>!finite(r.c))){out.push(empty(t));continue}
+   const sum=k=>a.every(r=>finite(r[k]))?a.reduce((s,r)=>s+r[k],0):NaN;
+   out.push({t,o:a[0].o,h:Math.max(...a.map(r=>r.h)),l:Math.min(...a.map(r=>r.l)),c:a[2].c,v:sum('v'),q:sum('q'),b:sum('b')});
+  }return out;
+ }
+ function roll(a,i,n,op,shift=0){
+  const end=i-shift+1,start=end-n;if(start<0||end>a.length)return NaN;
+  const r=a.slice(start,end);if(!r.every(finite))return NaN;
+  if(op==='max')return Math.max(...r);if(op==='min')return Math.min(...r);
+  return r.reduce((s,v)=>s+v,0)/n;
+ }
+ function ewm(a,n,alpha=2/(n+1)){
+  // reset after gaps, conservatively require full warm-up
+  let v=NaN,count=0;return a.map(x=>{if(!finite(x)){v=NaN;count=0;return NaN}
+   v=finite(v)?alpha*x+(1-alpha)*v:x;count++;return count>=n?v:NaN});
+ }
+ function indicators(rows){
+  const c=rows.map(r=>r.c),h=rows.map(r=>r.h),l=rows.map(r=>r.l),v=rows.map(r=>r.v);
+  const e={};for(const n of [3,9,21,50])e[n]=ewm(c,n);
+  const tr=rows.map((r,i)=>finite(r.c)?Math.max(r.h-r.l,i&&finite(c[i-1])?Math.abs(r.h-c[i-1]):0,i&&finite(c[i-1])?Math.abs(r.l-c[i-1]):0):NaN);
+  const atr=ewm(tr,14,1/14),delta=c.map((p,i)=>i&&finite(p)&&finite(c[i-1])?p-c[i-1]:NaN);
+  const up=ewm(delta.map(x=>finite(x)?Math.max(x,0):NaN),14,1/14),dn=ewm(delta.map(x=>finite(x)?Math.max(-x,0):NaN),14,1/14);
+  const dq=rows.map(r=>finite(r.q)&&finite(r.b)?2*r.b-r.q:NaN);
+  let cumulative=0,valid=0;
+  return rows.map((r,i)=>{
+   valid=finite(r.c)?valid+1:0;
+   if(finite(dq[i]))cumulative+=dq[i];else cumulative=0;
+   return {...r,e3:e[3][i],e9:e[9][i],e21:e[21][i],e50:e[50][i],atr:atr[i],rsi:finite(up[i])&&finite(dn[i])?(dn[i]===0?(up[i]===0?50:100):100-100/(1+up[i]/dn[i])):NaN,
+    volRatio:v[i]/roll(v,i,20,'mean',1),taker:r.q>0?r.b/r.q:NaN,cvd:finite(dq[i])?cumulative:NaN,delta12:roll(dq,i,12,'mean')*12,valid50:valid>=50};
+  });
+ }
+ function plan(r,side,cfg=defaults){
+  const entry=r.c,stop=side===1?r.stopLong:r.stopShort,dist=side*(entry-stop),atr=r.atr;
+  if(![entry,stop,dist,atr].every(finite)||entry<=0||stop<=0||dist<=0||atr<=0||dist/atr<cfg.minStop||dist/atr>cfg.maxStop||100*dist/entry>cfg.maxPct)return null;
+  const target=entry+side*cfg.rr*dist;if(target<=0)return null;
+  return {entry,stop,target,distancePct:100*dist/entry,distanceATR:dist/atr};
+ }
+ function signals(rows,cfg=defaults){
+  const t=indicators(aggregate15(rows));
+  for(let i=0;i<t.length;i++){
+   const r=t[i],prior=t[i-3],prev=t[i-1],p6=t[i-6];
+   r.trend=r.valid50&&prior?(r.c>r.e21&&r.e9>r.e21&&r.e21>r.e50&&r.e21>prior.e21?1:r.c<r.e21&&r.e9<r.e21&&r.e21<r.e50&&r.e21<prior.e21?-1:0):0;
+   r.impulse=p6?(r.c-p6.c)/r.atr:NaN;
+   const gap=r.e3-r.e9,pg=prev?prev.e3-prev.e9:NaN;
+   r.cross=r.valid50?(gap>0&&pg<=0?1:gap<0&&pg>=0?-1:0):0;
+  }
+  const map=new Map(t.map(r=>[r.t,r])),x=indicators(rows),H=x.map(r=>r.h),L=x.map(r=>r.l),k=Math.floor(cfg.box/2);
+  for(let i=0;i<x.length;i++){
+   const r=x[i],pr=x[i-1],t15=Math.floor(r.t/M15)*M15,top=map.get(t15);
+   r.trend=top?.trend||0;r.impulse=top?.impulse??NaN;r.crossEvent=r.t===t15?(top?.cross||0):0;r.t15=top?.t??null;
+   r.pivotHigh=roll(H,i,cfg.box,'max',1);r.pivotLow=roll(L,i,cfg.box,'min',1);
+   const old=roll(H,i,cfg.box-k,'max',k+1)-roll(L,i,cfg.box-k,'min',k+1),recent=roll(H,i,k,'max',1)-roll(L,i,k,'min',1);
+   r.contraction=old>0&&recent<=cfg.contraction*old;
+   r.stopLong=roll(L,i,4,'min')-.1*r.atr;r.stopShort=roll(H,i,4,'max')+.1*r.atr;
+   r.volumeOK=r.volRatio>=cfg.minVol;r.long=[];r.short=[];r.watchLong=false;r.watchShort=false;
+   for(const side of [1,-1]){
+    const long=side===1,aligned=r.trend===side,impulse=side*r.impulse>=cfg.impulse;
+    const flow=!cfg.useFlow||(long?r.taker>=cfg.minTaker:r.taker<=1-cfg.minTaker);
+    const chase=side*(r.c-r.e21)>cfg.maxEma*r.atr;
+    const common=r.valid50&&r.volumeOK&&flow&&!!plan(r,side,cfg)&&!chase;
+    const prev3=x.slice(Math.max(0,i-3),i);
+    const mn=a=>a.length===3&&a.every(finite)?Math.min(...a):NaN;
+    const touch=mn(prev3.map(p=>long?p.l-p.e21:p.e21-p.h))<=.2*r.atr;
+    const shallow=mn(prev3.map(p=>long?p.l-p.e9:p.e9-p.h))<=.15*r.atr;
+    const holds=mn(prev3.map(p=>side*(p.c-p.e21)))>0;
+    const priorBeyond=!!pr&&side*(pr.c-pr.e9)<=0;
+    const reclaim=!!pr&&side*(r.c-r.e9)>0&&side*(r.c-(long?pr.h:pr.l))>0;
+    const pivot=long?r.pivotHigh:r.pivotLow,ext=side*(r.c-pivot);
+    const breaks=!!pr&&ext>0&&ext<=cfg.maxExtension*r.atr&&side*(pr.c-pivot)<=0;
+    const micro=long?roll(H,i,3,'max',1):roll(L,i,3,'min',1);
+    const microBreak=side*(r.c-micro)>0&&side*(r.c-micro)<=cfg.maxExtension*r.atr;
+    const bull=side*(r.c-r.o)>0,arr=long?r.long:r.short;
+    r[long?'watchLong':'watchShort']=aligned&&impulse&&r.contraction&&-ext>=0&&-ext<=cfg.maxExtension*r.atr;
+    if(common&&aligned&&touch&&priorBeyond&&reclaim&&bull)arr.push('Pullback');
+    if(common&&aligned&&impulse&&r.contraction&&breaks&&bull)arr.push('Breakout');
+    if(common&&aligned&&impulse&&shallow&&holds&&microBreak&&bull&&!touch)arr.push('Continuation');
+    if(common&&r.crossEvent===side&&bull)arr.push('Cross39');
+   }
+  }
+  return {x,t};
+ }
+ function quoteRisk(entry,stop,target,side,cfg){
+  const f=cfg.fee/10000,s=cfg.slip/10000,e=entry*(1+side*s),sl=stop*(1-side*s),tp=target*(1-side*s);
+  return {loss:side*(e-sl)+f*(e+sl),reward:side*(tp-e)-f*(e+tp),entry:e};
+ }
+ function backtest(x,key,side,cfg=defaults){
+  let i=0,rejected=0,missing=0,pending=0;const trades=[],f=cfg.fee/10000,s=cfg.slip/10000;
+  while(i<x.length-1){
+   const r=x[i],arr=side===1?r.long:r.short;if(!arr.includes(key)){i++;continue}
+   const p=plan(r,side,cfg);if(!p){i++;continue}
+   const j=i+1,raw=x[j].o;if(!finite(raw)){missing++;i++;continue}
+   const e=raw*(1+side*s),stop=p.stop,d=side*(e-stop);
+   if(d<=0||d/r.atr<cfg.minStop||d/r.atr>cfg.maxStop||100*d/e>cfg.maxPct||side*(e-p.entry)>cfg.maxExtension*r.atr){rejected++;i++;continue}
+   const target=e+side*cfg.rr*d;if(target<=0){rejected++;i++;continue}
+   const sf=stop*(1-side*s),risk=side*(e-sf)+f*(e+sf);
+   let exit=-1,fill=NaN,reason='';
+   for(let a=j;a<Math.min(x.length,j+cfg.hold);a++){
+    const b=x[a];if(![b.o,b.h,b.l,b.c].every(finite)){missing++;exit=a;reason='missing';break}
+    if(side*(b.o-stop)<=0){fill=b.o;reason='갭 손절'}
+    else if(side===1?b.l<=stop:b.h>=stop){fill=stop;reason='손절'}
+    else if(side===1?b.h>=target:b.l<=target){fill=target;reason='목표'}
+    else if(a===j+cfg.hold-1){fill=b.c;reason='시간 청산'}
+    if(reason){exit=a;break}
+   }
+   if(exit<0){pending++;break}
+   if(reason!=='missing'){
+    const price=fill*(1-side*s),pnl=side*(price-e)-f*(e+price);
+    trades.push({signal:r.t,entryTime:x[j].t-M5,exitTime:x[exit].t,side:side===1?'LONG':'SHORT',setup:names[key],entry:e,stop,target,exit:price,reason,pct:100*pnl/e,R:pnl/risk});
+   }i=Math.max(exit,j);
+  }
+  const rs=trades.map(t=>t.R),sum=rs.reduce((a,b)=>a+b,0),wins=rs.filter(x=>x>0),loss=-rs.filter(x=>x<0).reduce((a,b)=>a+b,0);let eq=0,peak=0,mdd=0;
+  for(const r of rs){eq+=r;peak=Math.max(peak,eq);mdd=Math.min(mdd,eq-peak)}
+  return {trades,n:rs.length,win:rs.length?100*wins.length/rs.length:NaN,avg:rs.length?sum/rs.length:NaN,total:rs.length?sum:NaN,mdd:rs.length?mdd:NaN,pf:loss>0?wins.reduce((a,b)=>a+b,0)/loss:NaN,rejected,missing,pending};
+ }
+ function demo(){
+  let seed=9123;const rng=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+  const out=[];let c=100;for(let i=0;i<1500;i++){const o=c;c=o*Math.exp((rng()-.48)*.006+Math.sin(i/50)*.0005);let v=1000+rng()*2000,q=v*c;
+   out.push({t:Date.UTC(2025,0,1)+i*M5,o,h:Math.max(o,c)*(1+rng()*.0015),l:Math.min(o,c)*(1-rng()*.0015),c,v,q,b:q*(.4+rng()*.2)})}return regularize(out);
+ }
+ return {M5,M15,keys,names,defaults,regularize,parseKlines,aggregate15,indicators,signals,plan,quoteRisk,backtest,demo};
+})();
+if(typeof module!=='undefined')module.exports=Engine;
+
+/* Event study. One observation per signal bar, identical entries and targets. */
+const Study=(()=>{
+ function stop(e,d,L,tick=0,inverse=false){
+  const f=1.1/L,raw=inverse?e/(1+d*f):e*(1-d*f);
+  if(!tick)return raw;
+  return Number(((d===1?Math.ceil(raw/tick-1e-9):Math.floor(raw/tick+1e-9))*tick).toPrecision(14))
+ }
+ function run(E,x,cfg,L,tick=0,spot=false){
+  const f=cfg.fee/1e4,s=cfg.slip/1e4,out=[];
+  for(let i=0;i+cfg.hold<x.length;i++){
+   const r=x[i],d=r.long.length?1:!spot&&r.short.length?-1:0;
+   if(!d)continue;
+   const p=E.plan(r,d,cfg),bars=x.slice(i+1,i+1+cfg.hold);
+   if(!p||bars.some(b=>!Number.isFinite(b.c)||b.v<=0))continue;
+   const e=bars[0].o*(1+d*s),dist=d*(e-p.stop),target=e+d*cfg.rr*dist,alt=stop(e,d,L,tick);
+   if(dist<=0||dist/r.atr<cfg.minStop||dist/r.atr>cfg.maxStop||100*dist/e>cfg.maxPct||d*(e-p.entry)>cfg.maxExtension*r.atr||target<=0||alt<=0||d*(e-alt)<=0)continue;
+   function exit(st){
+    const net=v=>{const z=v*(1-d*s);return 100*(d*(z-e)-f*(e+z))/e};
+    let red=null;
+    for(let j=0;j<bars.length;j++){
+     const b=bars[j],hit=d===1?b.l<=st:b.h>=st,take=d===1?b.h>=target:b.l<=target;
+     if(hit||take||j===bars.length-1){
+      const v=hit?(d*(b.o-st)<=0?b.o:st):take?target:b.c;
+      return {pct:net(v),red,minutes:(j+1)*5,reason:hit?'SL':take?'TP':'TIME'}
+     }
+     if(j===2)red=net(b.c)<0;
+    }
+   }
+   out.push({t:r.t,key:(d===1?r.long:r.short).join('+'),d,e,target,old:p.stop,alt,base:exit(p.stop),margin:exit(alt)})
+  }
+  return out
+ }
+ function stats(rows,key){
+  const a=rows.map(r=>r[key]),wins=a.filter(x=>x.pct>0),loss=-a.filter(x=>x.pct<0).reduce((s,x)=>s+x.pct,0),red=a.filter(x=>x.red===true);
+  return {n:a.length,win:100*wins.length/a.length,mean:a.reduce((s,x)=>s+x.pct,0)/a.length,pf:loss?wins.reduce((s,x)=>s+x.pct,0)/loss:NaN,red:red.length,recovered:red.filter(x=>x.pct>0).length,sl:a.filter(x=>x.reason==='SL').length}
+ }
+ return {run,stats,stop}
+})();
+if(typeof module!=='undefined')module.exports=Study;
+
+const catalog={"BTCUSDT":["BTC","USDT",0.1,0.001,0.001,120,50,0],"ETHUSDT":["ETH","USDT",0.01,0.001,0.001,2000,20,0],"BCHUSDT":["BCH","USDT",0.01,0.001,0.001,2000,20,0],"XRPUSDT":["XRP","USDT",0.0001,0.1,0.1,2000000,5,0],"LTCUSDT":["LTC","USDT",0.01,0.001,0.001,100000,20,0],"TRXUSDT":["TRX","USDT",0.00001,1,1,5000000,5,0],"ETCUSDT":["ETC","USDT",0.001,0.01,0.01,40000,20,0],"LINKUSDT":["LINK","USDT",0.001,0.01,0.01,50000,20,0],"XLMUSDT":["XLM","USDT",0.00001,1,1,2000000,5,0],"ADAUSDT":["ADA","USDT",0.0001,1,1,3000000,5,0],"XMRUSDT":["XMR","USDT",0.01,0.001,0.001,1200,5,0],"DASHUSDT":["DASH","USDT",0.01,0.001,0.001,3000,5,0],"ZECUSDT":["ZEC","USDT",0.01,0.001,0.001,2000,5,0],"XTZUSDT":["XTZ","USDT",0.0001,0.1,0.1,500000,5,0],"BNBUSDT":["BNB","USDT",0.01,0.01,0.01,2000,5,0],"ATOMUSDT":["ATOM","USDT",0.001,0.01,0.01,200000,5,0],"ONTUSDT":["ONT","USDT",0.00001,0.1,0.1,2000000,5,0],"IOTAUSDT":["IOTA","USDT",0.00001,0.1,0.1,4000000,5,0],"BATUSDT":["BAT","USDT",0.00001,0.1,0.1,2000000,5,0],"VETUSDT":["VET","USDT",0.000001,1,1,20000000,5,0],"NEOUSDT":["NEO","USDT",0.001,0.01,0.01,50000,5,0],"QTUMUSDT":["QTUM","USDT",0.0001,0.1,0.1,100000,5,0],"IOSTUSDT":["IOST","USDT",1e-7,1,1,100000000,5,0],"THETAUSDT":["THETA","USDT",0.0001,0.1,0.1,700000,5,0],"ALGOUSDT":["ALGO","USDT",0.00001,0.1,0.1,2000000,5,0],"ZILUSDT":["ZIL","USDT",1e-7,1,1,70000000,5,0],"KNCUSDT":["KNC","USDT",0.0001,1,1,700000,5,0],"ZRXUSDT":["ZRX","USDT",0.0001,0.1,0.1,900000,5,0],"COMPUSDT":["COMP","USDT",0.01,0.001,0.001,7000,5,0],"DOGEUSDT":["DOGE","USDT",0.00001,1,1,30000000,5,0],"KAVAUSDT":["KAVA","USDT",0.00001,0.1,0.1,3000000,5,0],"BANDUSDT":["BAND","USDT",0.0001,0.1,0.1,500000,5,0],"RLCUSDT":["RLC","USDT",0.0001,0.1,0.1,200000,5,0],"SNXUSDT":["SNX","USDT",0.0001,0.1,0.1,500000,5,0],"DOTUSDT":["DOT","USDT",0.0001,0.1,0.1,400000,5,0],"YFIUSDT":["YFI","USDT",1,0.001,0.001,40,5,0],"CRVUSDT":["CRV","USDT",0.0001,0.1,0.1,600000,5,0],"TRBUSDT":["TRB","USDT",0.001,0.1,0.1,5000,5,0],"RUNEUSDT":["RUNE","USDT",0.0001,1,1,300000,5,0],"SUSHIUSDT":["SUSHI","USDT",0.0001,1,1,500000,5,0],"EGLDUSDT":["EGLD","USDT",0.001,0.1,0.1,30000,5,0],"SOLUSDT":["SOL","USDT",0.01,0.01,0.01,80000,5,0],"UNIUSDT":["UNI","USDT",0.001,1,1,100000,5,0],"AVAXUSDT":["AVAX","USDT",0.001,1,1,50000,5,0],"ENJUSDT":["ENJ","USDT",0.00001,1,1,4000000,5,0],"KSMUSDT":["KSM","USDT",0.001,0.1,0.1,30000,5,0],"NEARUSDT":["NEAR","USDT",0.001,1,1,400000,5,0],"AAVEUSDT":["AAVE","USDT",0.01,0.1,0.1,9000,5,0],"FILUSDT":["FIL","USDT",0.0001,0.1,0.1,600000,5,0],"RSRUSDT":["RSR","USDT",0.000001,1,1,50000000,5,0],"BELUSDT":["BEL","USDT",0.00001,1,1,500000,5,0],"AXSUSDT":["AXS","USDT",0.0001,1,1,200000,5,0],"ZENUSDT":["ZEN","USDT",0.001,0.1,0.1,30000,5,0],"SKLUSDT":["SKL","USDT",0.000001,1,1,30000000,5,0],"GRTUSDT":["GRT","USDT",0.00001,1,1,6000000,5,0],"1INCHUSDT":["1INCH","USDT",0.00001,1,1,2000000,5,0],"CHZUSDT":["CHZ","USDT",0.00001,1,1,8000000,5,0],"SANDUSDT":["SAND","USDT",0.00001,1,1,3000000,5,0],"ANKRUSDT":["ANKR","USDT",0.000001,1,1,20000000,5,0],"RVNUSDT":["RVN","USDT",1e-7,1,1,70000000,5,0],"SFPUSDT":["SFP","USDT",0.0001,1,1,400000,5,0],"COTIUSDT":["COTI","USDT",0.000001,1,1,9000000,5,0],"CHRUSDT":["CHR","USDT",0.00001,1,1,5000000,5,0],"MANAUSDT":["MANA","USDT",0.00001,1,1,2000000,5,0],"ALICEUSDT":["ALICE","USDT",0.00001,0.1,0.1,500000,5,0],"HBARUSDT":["HBAR","USDT",0.00001,1,1,5000000,5,0],"ONEUSDT":["ONE","USDT",1e-7,1,1,80000000,5,0],"CELRUSDT":["CELR","USDT",0.000001,1,1,40000000,5,0],"HOTUSDT":["HOT","USDT",1e-7,1,1,200000000,5,0],"MTLUSDT":["MTL","USDT",0.0001,1,1,300000,5,0],"OGNUSDT":["OGN","USDT",0.00001,1,1,4000000,5,0],"1000SHIBUSDT":["1000SHIB","USDT",0.000001,1,1,70000000,5,0],"GTCUSDT":["GTC","USDT",0.00001,0.1,0.1,600000,5,0],"BTCDOMUSDT":["BTCDOM","USDT",0.1,0.001,0.001,50,5,0],"IOTXUSDT":["IOTX","USDT",0.000001,1,1,30000000,5,0],"C98USDT":["C98","USDT",0.000001,1,1,5000000,5,0],"MASKUSDT":["MASK","USDT",0.0001,1,1,300000,5,0],"DYDXUSDT":["DYDX","USDT",0.00001,0.1,0.1,1000000,5,0],"1000XECUSDT":["1000XEC","USDT",0.000001,1,1,20000000,5,0],"GALAUSDT":["GALA","USDT",0.000001,1,1,50000000,5,0],"CELOUSDT":["CELO","USDT",0.00001,0.1,0.1,900000,5,0],"ARUSDT":["AR","USDT",0.001,0.1,0.1,50000,5,0],"ARPAUSDT":["ARPA","USDT",0.000001,1,1,8000000,5,0],"CTSIUSDT":["CTSI","USDT",0.00001,1,1,3000000,5,0],"LPTUSDT":["LPT","USDT",0.001,0.1,0.1,60000,5,0],"ENSUSDT":["ENS","USDT",0.001,0.1,0.1,30000,5,0],"PEOPLEUSDT":["PEOPLE","USDT",0.000001,1,1,13000000,5,0],"ROSEUSDT":["ROSE","USDT",0.000001,1,1,20000000,5,0],"DUSKUSDT":["DUSK","USDT",0.00001,1,1,1300000,5,0],"FLOWUSDT":["FLOW","USDT",0.00001,0.1,0.1,4000000,5,0],"IMXUSDT":["IMX","USDT",0.0001,1,1,1000000,5,0],"API3USDT":["API3","USDT",0.0001,0.1,0.1,300000,5,0],"GMTUSDT":["GMT","USDT",0.000001,1,1,11000000,5,0],"APEUSDT":["APE","USDT",0.0001,1,1,2000000,5,0],"WOOUSDT":["WOO","USDT",0.00001,1,1,7000000,5,0],"JASMYUSDT":["JASMY","USDT",0.000001,1,1,30000000,5,0],"OPUSDT":["OP","USDT",0.00001,0.1,0.1,2000000,5,0],"INJUSDT":["INJ","USDT",0.001,0.1,0.1,40000,5,0],"SPELLUSDT":["SPELL","USDT",1e-7,1,1,800000000,5,0],"1000LUNCUSDT":["1000LUNC","USDT",0.00001,1,1,3000000,5,0],"LUNA2USDT":["LUNA2","USDT",0.00001,1,1,2000000,5,0],"LDOUSDT":["LDO","USDT",0.0001,1,1,500000,5,0],"ICPUSDT":["ICP","USDT",0.001,1,1,200000,5,0],"APTUSDT":["APT","USDT",0.0001,0.1,0.1,300000,5,0],"QNTUSDT":["QNT","USDT",0.01,0.1,0.1,3000,5,0],"FETUSDT":["FET","USDT",0.0001,1,1,900000,5,0],"MAGICUSDT":["MAGIC","USDT",0.00001,0.1,0.1,1500000,5,0],"TUSDT":["T","USDT",0.000001,1,1,20000000,5,0],"MINAUSDT":["MINA","USDT",0.00001,1,1,2000000,5,0],"ASTRUSDT":["ASTR","USDT",0.000001,1,1,20000000,5,0],"GMXUSDT":["GMX","USDT",0.001,0.01,0.01,10000,5,0],"CFXUSDT":["CFX","USDT",0.00001,1,1,3000000,5,0],"STXUSDT":["STX","USDT",0.0001,1,1,700000,5,0],"ACHUSDT":["ACH","USDT",0.000001,1,1,20000000,5,0],"SSVUSDT":["SSV","USDT",0.001,0.01,0.01,30000,5,0],"CKBUSDT":["CKB","USDT",1e-7,1,1,70000000,5,0],"LQTYUSDT":["LQTY","USDT",0.0001,0.1,0.1,400000,5,0],"USDCUSDT":["USDC","USDT",0.000001,1,1,500000,5,0],"IDUSDT":["ID","USDT",0.00001,1,1,3000000,5,0],"ARBUSDT":["ARB","USDT",0.00001,0.1,0.1,6000000,5,0],"JOEUSDT":["JOE","USDT",0.00001,1,1,3000000,5,0],"TLMUSDT":["TLM","USDT",1e-7,1,1,40000000,5,0],"XVSUSDT":["XVS","USDT",0.001,0.1,0.1,30000,5,0],"BLURUSDT":["BLUR","USDT",0.000001,1,1,20000000,5,0],"EDUUSDT":["EDU","USDT",0.00001,1,1,2000000,5,0],"SUIUSDT":["SUI","USDT",0.0001,0.1,0.1,600000,5,0],"1000PEPEUSDT":["1000PEPE","USDT",1e-7,1,1,100000000,5,0],"1000FLOKIUSDT":["1000FLOKI","USDT",0.00001,1,1,6000000,5,0],"UMAUSDT":["UMA","USDT",0.0001,1,1,300000,5,0],"NMRUSDT":["NMR","USDT",0.001,0.1,0.1,10000,5,0],"MAVUSDT":["MAV","USDT",0.000001,1,1,6000000,5,0],"XVGUSDT":["XVG","USDT",0.000001,1,1,40000000,5,0],"WLDUSDT":["WLD","USDT",0.0001,1,1,700000,5,0],"PENDLEUSDT":["PENDLE","USDT",0.0001,1,1,100000,5,0],"ARKMUSDT":["ARKM","USDT",0.00001,1,1,800000,5,0],"AGLDUSDT":["AGLD","USDT",0.0001,1,1,400000,5,0],"YGGUSDT":["YGG","USDT",0.00001,1,1,3000000,5,0],"DODOXUSDT":["DODOX","USDT",0.000001,1,1,4000000,5,0],"BNTUSDT":["BNT","USDT",0.0001,1,1,300000,5,0],"SEIUSDT":["SEI","USDT",0.00001,1,1,3000000,5,0],"CYBERUSDT":["CYBER","USDT",0.0001,0.1,0.1,400000,5,0],"ARKUSDT":["ARK","USDT",0.0001,1,1,600000,5,0],"BICOUSDT":["BICO","USDT",0.000001,1,1,5000000,5,0],"BIGTIMEUSDT":["BIGTIME","USDT",0.000001,1,1,13000000,5,0],"WAXPUSDT":["WAXP","USDT",0.000001,1,1,20000000,5,0],"BSVUSDT":["BSV","USDT",0.01,0.1,0.1,7000,5,0],"RIFUSDT":["RIF","USDT",0.00001,1,1,2000000,5,0],"POLYXUSDT":["POLYX","USDT",0.00001,1,1,3000000,5,0],"GASUSDT":["GAS","USDT",0.001,0.1,0.1,60000,5,0],"POWRUSDT":["POWR","USDT",0.00001,1,1,2000000,5,0],"TIAUSDT":["TIA","USDT",0.0001,1,1,1000000,5,0],"CAKEUSDT":["CAKE","USDT",0.0001,1,1,80000,5,0],"MEMEUSDT":["MEME","USDT",1e-7,1,1,200000000,5,0],"TWTUSDT":["TWT","USDT",0.0001,1,1,400000,5,0],"ORDIUSDT":["ORDI","USDT",0.001,0.1,0.1,30000,5,0],"STEEMUSDT":["STEEM","USDT",0.00001,1,1,2000000,5,0],"ILVUSDT":["ILV","USDT",0.001,0.1,0.1,20000,5,0],"KASUSDT":["KAS","USDT",0.00001,1,1,6000000,5,0],"BEAMXUSDT":["BEAMX","USDT",0.000001,1,1,40000000,5,0],"1000BONKUSDT":["1000BONK","USDT",0.000001,1,1,50000000,5,0],"PYTHUSDT":["PYTH","USDT",0.00001,1,1,3000000,5,0],"SUPERUSDT":["SUPER","USDT",0.00001,1,1,700000,5,0],"USTCUSDT":["USTC","USDT",0.000001,1,1,20000000,5,0],"ONGUSDT":["ONG","USDT",0.00001,1,1,1300000,5,0],"ETHWUSDT":["ETHW","USDT",0.0001,1,1,300000,5,0],"JTOUSDT":["JTO","USDT",0.0001,1,1,400000,5,0],"1000SATSUSDT":["1000SATS","USDT",1e-8,1,1,6000000000,5,0],"AUCTIONUSDT":["AUCTION","USDT",0.001,0.01,0.01,30000,5,0],"1000RATSUSDT":["1000RATS","USDT",0.00001,1,1,5000000,5,0],"ACEUSDT":["ACE","USDT",0.00001,0.01,0.01,600000,5,0],"BTCUSDC":["BTC","USDC",0.1,0.001,0.001,50,50,0],"ETHUSDC":["ETH","USDC",0.01,0.001,0.001,800,20,0],"BNBUSDC":["BNB","USDC",0.01,0.01,0.01,1400,5,0],"SOLUSDC":["SOL","USDC",0.01,0.01,0.01,10000,5,0],"XRPUSDC":["XRP","USDC",0.0001,0.1,0.1,700000,5,0],"XAIUSDT":["XAI","USDT",0.000001,1,1,9000000,5,0],"DOGEUSDC":["DOGE","USDC",0.00001,1,1,8000000,5,0],"WIFUSDT":["WIF","USDT",0.0001,0.1,0.1,700000,5,0],"MANTAUSDT":["MANTA","USDT",0.00001,0.1,0.1,2000000,5,0],"ONDOUSDT":["ONDO","USDT",0.0001,0.1,0.1,900000,5,0],"LSKUSDT":["LSK","USDT",0.00001,1,1,700000,5,0],"ALTUSDT":["ALT","USDT",0.000001,1,1,10000000,5,0],"JUPUSDT":["JUP","USDT",0.0001,1,1,1000000,5,0],"ZETAUSDT":["ZETA","USDT",0.00001,1,1,2000000,5,0],"RONINUSDT":["RONIN","USDT",0.00001,0.1,0.1,1200000,5,0],"DYMUSDT":["DYM","USDT",0.00001,0.1,0.1,4000000,5,0],"SUIUSDC":["SUI","USDC",0.0001,0.1,0.1,400000,5,0],"LINKUSDC":["LINK","USDC",0.001,0.01,0.01,40000,5,0],"PIXELUSDT":["PIXEL","USDT",0.000001,1,1,13000000,5,0],"STRKUSDT":["STRK","USDT",0.00001,0.1,0.1,4000000,5,0],"ORDIUSDC":["ORDI","USDC",0.001,0.1,0.1,20000,5,0],"GLMUSDT":["GLM","USDT",0.00001,1,1,800000,5,0],"PORTALUSDT":["PORTAL","USDT",0.00001,0.1,0.1,5000000,5,0],"AXLUSDT":["AXL","USDT",0.00001,0.1,0.1,2000000,5,0],"1000PEPEUSDC":["1000PEPE","USDC",1e-7,1,1,80000000,5,0],"METISUSDT":["METIS","USDT",0.001,0.01,0.01,30000,5,0],"AEVOUSDT":["AEVO","USDT",0.00001,0.1,0.1,3000000,5,0],"WLDUSDC":["WLD","USDC",0.0001,0.1,0.1,700000,5,0],"BOMEUSDT":["BOME","USDT",1e-7,1,1,130000000,5,0],"ETHFIUSDT":["ETHFI","USDT",0.0001,0.1,0.1,300000,5,0],"AVAXUSDC":["AVAX","USDC",0.001,0.01,0.01,40000,5,0],"1000SHIBUSDC":["1000SHIB","USDC",0.000001,1,1,50000000,5,0],"ENAUSDT":["ENA","USDT",0.00001,1,1,2000000,5,0],"WUSDT":["W","USDT",0.000001,0.1,0.1,7000000,5,0],"WIFUSDC":["WIF","USDC",0.0001,0.1,0.1,600000,5,0],"BCHUSDC":["BCH","USDC",0.01,0.001,0.001,2000,5,0],"TNSRUSDT":["TNSR","USDT",0.00001,0.1,0.1,3000000,5,0],"SAGAUSDT":["SAGA","USDT",0.00001,0.1,0.1,3000000,5,0],"LTCUSDC":["LTC","USDC",0.01,0.001,0.001,5000,5,0],"NEARUSDC":["NEAR","USDC",0.001,1,1,200000,5,0],"TAOUSDT":["TAO","USDT",0.01,0.001,0.001,2000,5,0],"ARBUSDC":["ARB","USDC",0.00001,0.1,0.1,2000000,5,0],"NEOUSDC":["NEO","USDC",0.001,0.001,0.001,50000,5,0],"FILUSDC":["FIL","USDC",0.0001,0.1,0.1,200000,5,0],"TIAUSDC":["TIA","USDC",0.0001,1,1,300000,5,0],"BOMEUSDC":["BOME","USDC",1e-7,1,1,130000000,5,0],"REZUSDT":["REZ","USDT",0.000001,1,1,30000000,5,0],"ENAUSDC":["ENA","USDC",0.00001,1,1,2000000,5,0],"ETHFIUSDC":["ETHFI","USDC",0.0001,0.1,0.1,200000,5,0],"1000BONKUSDC":["1000BONK","USDC",0.000001,1,1,40000000,5,0],"BBUSDT":["BB","USDT",0.000001,1,1,7000000,5,0],"NOTUSDT":["NOT","USDT",1e-7,1,1,200000000,5,0],"TURBOUSDT":["TURBO","USDT",1e-7,1,1,80000000,5,0],"IOUSDT":["IO","USDT",0.00001,0.1,0.1,500000,5,0],"ZKUSDT":["ZK","USDT",0.000001,1,1,9000000,5,0],"MEWUSDT":["MEW","USDT",1e-7,1,1,200000000,5,0],"LISTAUSDT":["LISTA","USDT",0.00001,1,1,1100000,5,0],"ZROUSDT":["ZRO","USDT",0.0001,0.1,0.1,200000,5,0],"CRVUSDC":["CRV","USDC",0.0001,0.1,0.1,400000,5,0],"RENDERUSDT":["RENDER","USDT",0.001,0.1,0.1,200000,5,0],"BANANAUSDT":["BANANA","USDT",0.001,0.1,0.1,20000,5,0],"RAREUSDT":["RARE","USDT",0.00001,1,1,5000000,5,0],"GUSDT":["G","USDT",0.000001,1,1,20000000,5,0],"SYNUSDT":["SYN","USDT",0.00001,1,1,1200000,5,0],"BRETTUSDT":["BRETT","USDT",0.000001,1,1,14000000,5,0],"POPCATUSDT":["POPCAT","USDT",0.00001,1,1,2000000,5,0],"SUNUSDT":["SUN","USDT",0.000001,1,1,5000000,5,0],"DOGSUSDT":["DOGS","USDT",1e-8,1,1,2000000000,5,0],"FLUXUSDT":["FLUX","USDT",0.00001,1,1,2000000,5,0],"RPLUSDT":["RPL","USDT",0.001,0.1,0.1,40000,5,0],"POLUSDT":["POL","USDT",0.00001,1,1,3000000,5,0],"1MBABYDOGEUSDT":["1MBABYDOGE","USDT",1e-7,1,1,200000000,5,0],"NEIROUSDT":["NEIRO","USDT",1e-8,1,1,900000000,5,0],"FIDAUSDT":["FIDA","USDT",0.00001,1,1,4000000,5,0],"CATIUSDT":["CATI","USDT",0.00001,1,1,2000000,5,0],"HMSTRUSDT":["HMSTR","USDT",1e-7,1,1,400000000,5,0],"EIGENUSDT":["EIGEN","USDT",0.00001,0.1,0.1,500000,5,0],"DIAUSDT":["DIA","USDT",0.0001,1,1,500000,5,0],"1000CATUSDT":["1000CAT","USDT",0.000001,1,1,40000000,5,0],"SCRUSDT":["SCR","USDT",0.00001,1,1,2000000,5,0],"GOATUSDT":["GOAT","USDT",0.00001,1,1,4000000,5,0],"MOODENGUSDT":["MOODENG","USDT",0.00001,1,1,2000000,5,0],"SAFEUSDT":["SAFE","USDT",0.00001,1,1,700000,5,0],"SANTOSUSDT":["SANTOS","USDT",0.0001,0.1,0.1,100000,5,0],"COWUSDT":["COW","USDT",0.0001,1,1,600000,5,0],"CETUSUSDT":["CETUS","USDT",0.00001,1,1,4000000,5,0],"1000000MOGUSDT":["1000000MOG","USDT",0.00001,0.1,0.1,600000,5,0],"GRASSUSDT":["GRASS","USDT",0.0001,0.1,0.1,300000,5,0],"DRIFTUSDT":["DRIFT","USDT",0.000001,1,1,4000000,5,0],"ACTUSDT":["ACT","USDT",0.000001,1,1,5000000,5,0],"BANUSDT":["BAN","USDT",0.00001,1,1,1200000,5,0],"AKTUSDT":["AKT","USDT",0.0001,0.1,0.1,300000,5,0],"1000CHEEMSUSDT":["1000CHEEMS","USDT",1e-7,1,1,200000000,5,0],"THEUSDT":["THE","USDT",0.00001,0.1,0.1,1100000,5,0],"MORPHOUSDT":["MORPHO","USDT",0.0001,0.1,0.1,100000,5,0],"CHILLGUYUSDT":["CHILLGUY","USDT",0.000001,1,1,5000000,5,0],"KAIAUSDT":["KAIA","USDT",0.00001,1,1,4000000,5,0],"AEROUSDT":["AERO","USDT",0.0001,0.1,0.1,300000,5,0],"ORCAUSDT":["ORCA","USDT",0.001,0.1,0.1,70000,5,0],"MOVEUSDT":["MOVE","USDT",0.000001,1,1,10000000,5,0],"RAYSOLUSDT":["RAYSOL","USDT",0.0001,0.1,0.1,200000,5,0],"KOMAUSDT":["KOMA","USDT",0.000001,1,1,6000000,5,0],"VIRTUALUSDT":["VIRTUAL","USDT",0.0001,0.1,0.1,200000,5,0],"SPXUSDT":["SPX","USDT",0.0001,1,1,300000,5,0],"MEUSDT":["ME","USDT",0.00001,0.1,0.1,1200000,5,0],"AVAUSDT":["AVA","USDT",0.0001,0.1,0.1,400000,5,0],"MOCAUSDT":["MOCA","USDT",0.000001,1,1,8000000,5,0],"VANAUSDT":["VANA","USDT",0.0001,0.01,0.01,80000,5,0],"PENGUUSDT":["PENGU","USDT",0.000001,1,1,20000000,5,0],"LUMIAUSDT":["LUMIA","USDT",0.00001,0.1,0.1,800000,5,0],"USUALUSDT":["USUAL","USDT",0.000001,1,1,7000000,5,0],"AIXBTUSDT":["AIXBT","USDT",0.00001,1,1,4000000,5,0],"FARTCOINUSDT":["FARTCOIN","USDT",0.00001,0.1,0.1,1500000,5,0],"KMNOUSDT":["KMNO","USDT",0.00001,1,1,4000000,5,0],"CGPTUSDT":["CGPT","USDT",0.00001,1,1,3000000,5,0],"HIVEUSDT":["HIVE","USDT",0.00001,1,1,2000000,5,0],"DEXEUSDT":["DEXE","USDT",0.001,0.01,0.01,70000,5,0],"PHAUSDT":["PHA","USDT",0.00001,1,1,3000000,5,0],"GRIFFAINUSDT":["GRIFFAIN","USDT",0.000001,1,1,5000000,5,0],"ZEREBROUSDT":["ZEREBRO","USDT",0.000001,1,1,2000000,5,0],"BIOUSDT":["BIO","USDT",0.00001,1,1,3000000,5,0],"COOKIEUSDT":["COOKIE","USDT",0.000001,1,1,5000000,5,0],"ALCHUSDT":["ALCH","USDT",0.00001,1,1,2000000,5,0],"SWARMSUSDT":["SWARMS","USDT",0.000001,1,1,6000000,5,0],"SONICUSDT":["SONIC","USDT",0.00001,0.1,0.1,3000000,5,0],"PROMUSDT":["PROM","USDT",0.001,0.1,0.1,50000,5,0],"SUSDT":["S","USDT",0.00001,1,1,3000000,5,0],"SOLVUSDT":["SOLV","USDT",0.000001,1,1,30000000,5,0],"ARCUSDT":["ARC","USDT",0.00001,1,1,2000000,5,0],"AVAAIUSDT":["AVAAI","USDT",0.000001,1,1,5000000,5,0],"TRUMPUSDT":["TRUMP","USDT",0.0001,0.01,0.01,1000000,5,0],"MELANIAUSDT":["MELANIA","USDT",0.00001,0.01,0.01,1000000,5,0],"VTHOUSDT":["VTHO","USDT",1e-7,1,1,200000000,5,0],"ANIMEUSDT":["ANIME","USDT",0.000001,1,1,30000000,5,0],"PIPPINUSDT":["PIPPIN","USDT",0.00001,1,1,4000000,5,0],"VVVUSDT":["VVV","USDT",0.001,0.01,0.01,20000,5,0],"BERAUSDT":["BERA","USDT",0.00001,0.1,0.1,500000,5,0],"TSTUSDT":["TST","USDT",0.00001,1,1,5000000,5,0],"LAYERUSDT":["LAYER","USDT",0.00001,0.1,0.1,1100000,5,0],"GPSUSDT":["GPS","USDT",0.000001,1,1,11000000,5,0],"SHELLUSDT":["SHELL","USDT",0.00001,1,1,2000000,5,0],"KAITOUSDT":["KAITO","USDT",0.0001,0.1,0.1,300000,5,0],"KAITOUSDC":["KAITO","USDC",0.0001,0.1,0.1,300000,5,0],"TRUMPUSDC":["TRUMP","USDC",0.0001,0.01,0.01,70000,5,0],"ADAUSDC":["ADA","USDC",0.0001,0.1,0.1,2000000,5,0],"REDUSDT":["RED","USDT",0.00001,1,1,600000,5,0],"HBARUSDC":["HBAR","USDC",0.00001,1,1,4000000,5,0],"BMTUSDT":["BMT","USDT",0.00001,1,1,4000000,5,0],"MUBARAKUSDT":["MUBARAK","USDT",0.00001,1,1,5000000,5,0],"FORMUSDT":["FORM","USDT",0.0001,0.1,0.1,300000,5,0],"TUTUSDT":["TUT","USDT",0.00001,1,1,4000000,5,0],"BROCCOLI714USDT":["BROCCOLI714","USDT",0.00001,1,1,5000000,5,0],"BROCCOLIF3BUSDT":["BROCCOLIF3B","USDT",0.000001,1,1,10000000,5,0],"SIRENUSDT":["SIREN","USDT",0.00001,1,1,3000000,5,0],"BANANAS31USDT":["BANANAS31","USDT",0.000001,1,1,10000000,5,0],"BRUSDT":["BR","USDT",0.0001,1,1,500000,5,0],"PLUMEUSDT":["PLUME","USDT",0.00001,1,1,6000000,5,0],"NILUSDT":["NIL","USDT",0.00001,0.1,0.1,2000000,5,0],"PARTIUSDT":["PARTI","USDT",0.00001,1,1,3000000,5,0],"JELLYJELLYUSDT":["JELLYJELLY","USDT",0.00001,1,1,3000000,5,0],"MAVIAUSDT":["MAVIA","USDT",0.00001,1,1,2000000,5,0],"PAXGUSDT":["PAXG","USDT",0.01,0.001,0.001,200,5,0],"WALUSDT":["WAL","USDT",0.00001,1,1,3000000,5,0],"GUNUSDT":["GUN","USDT",0.000001,1,1,30000000,5,0],"ATHUSDT":["ATH","USDT",0.000001,1,1,20000000,5,0],"BABYUSDT":["BABY","USDT",0.000001,1,1,6000000,5,0],"STOUSDT":["STO","USDT",0.00001,1,1,1400000,5,0],"FHEUSDT":["FHE","USDT",0.00001,1,1,3000000,5,0],"KERNELUSDT":["KERNEL","USDT",0.00001,1,1,2000000,5,0],"WCTUSDT":["WCT","USDT",0.00001,1,1,2000000,5,0],"INITUSDT":["INIT","USDT",0.00001,1,1,1100000,5,0],"BANKUSDT":["BANK","USDT",0.00001,1,1,3000000,5,0],"DEEPUSDT":["DEEP","USDT",0.00001,1,1,5000000,5,0],"HYPERUSDT":["HYPER","USDT",0.00001,1,1,1100000,5,0],"JSTUSDT":["JST","USDT",0.00001,1,1,3000000,5,0],"SIGNUSDT":["SIGN","USDT",0.000001,1,1,8000000,5,0],"PUNDIXUSDT":["PUNDIX","USDT",0.00001,1,1,700000,5,0],"CTKUSDT":["CTK","USDT",0.00001,1,1,600000,5,0],"AIOTUSDT":["AIOT","USDT",0.00001,1,1,2000000,5,0],"DOLOUSDT":["DOLO","USDT",0.00001,1,1,3000000,5,0],"HAEDALUSDT":["HAEDAL","USDT",0.00001,1,1,3000000,5,0],"SXTUSDT":["SXT","USDT",0.000001,1,1,7000000,5,0],"ASRUSDT":["ASR","USDT",0.0001,0.1,0.1,50000,5,0],"ALPINEUSDT":["ALPINE","USDT",0.0001,0.1,0.1,120000,5,0],"B2USDT":["B2","USDT",0.0001,1,1,150000,5,0],"SYRUPUSDT":["SYRUP","USDT",0.00001,1,1,600000,5,0],"DOODUSDT":["DOOD","USDT",0.000001,1,1,40000000,5,0],"OGUSDT":["OG","USDT",0.001,0.1,0.1,30000,5,0],"SKYAIUSDT":["SKYAI","USDT",0.00001,1,1,3000000,5,0],"NXPCUSDT":["NXPC","USDT",0.0001,1,1,400000,5,0],"CVCUSDT":["CVC","USDT",0.00001,1,1,4000000,5,0],"AGTUSDT":["AGT","USDT",0.00001,1,1,4000000,5,0],"AWEUSDT":["AWE","USDT",0.00001,1,1,2000000,5,0],"BUSDT":["B","USDT",0.00001,1,1,800000,5,0],"SOONUSDT":["SOON","USDT",0.0001,1,1,500000,5,0],"HUMAUSDT":["HUMA","USDT",0.000001,1,1,7000000,5,0],"AUSDT":["A","USDT",0.00001,1,1,2000000,5,0],"SOPHUSDT":["SOPH","USDT",1e-7,1,1,30000000,5,0],"MERLUSDT":["MERL","USDT",0.00001,1,1,3000000,5,0],"HYPEUSDT":["HYPE","USDT",0.001,0.01,0.01,20000,5,0],"LAUSDT":["LA","USDT",0.00001,0.1,0.1,1100000,5,0],"HOMEUSDT":["HOME","USDT",0.000001,1,1,11000000,5,0],"RESOLVUSDT":["RESOLV","USDT",0.00001,1,1,3000000,5,0],"TAIKOUSDT":["TAIKO","USDT",0.00001,1,1,800000,5,0],"SQDUSDT":["SQD","USDT",0.00001,1,1,4000000,5,0],"AAVEUSDC":["AAVE","USDC",0.01,0.1,0.1,3000,5,0],"UNIUSDC":["UNI","USDC",0.001,1,1,70000,5,0],"SPKUSDT":["SPK","USDT",0.00001,1,1,4000000,5,0],"MYXUSDT":["MYX","USDT",0.00001,1,1,1100000,5,0],"FUSDT":["F","USDT",0.000001,1,1,30000000,5,0],"NEWTUSDT":["NEWT","USDT",0.00001,1,1,2000000,5,0],"HUSDT":["H","USDT",0.000001,1,1,2000000,5,0],"SAHARAUSDT":["SAHARA","USDT",0.000001,1,1,7000000,5,0],"ICNTUSDT":["ICNT","USDT",0.0001,1,1,600000,5,0],"BULLAUSDT":["BULLA","USDT",0.000001,1,1,5000000,5,0],"IDOLUSDT":["IDOL","USDT",0.000001,1,1,6000000,5,0],"MUSDT":["M","USDT",0.0001,1,1,200000,5,0],"PUMPUSDT":["PUMP","USDT",0.000001,1,1,90000000,5,0],"CROSSUSDT":["CROSS","USDT",0.00001,1,1,800000,5,0],"AINUSDT":["AIN","USDT",0.00001,1,1,2000000,5,0],"CUSDT":["C","USDT",0.00001,1,1,1000000,5,0],"VELVETUSDT":["VELVET","USDT",0.00001,1,1,1100000,5,0],"TACUSDT":["TAC","USDT",0.000001,1,1,40000000,5,0],"ERAUSDT":["ERA","USDT",0.00001,1,1,800000,5,0],"TAUSDT":["TA","USDT",0.00001,1,1,1000000,5,0],"PENGUUSDC":["PENGU","USDC",0.000001,1,1,40000000,5,0],"CVXUSDT":["CVX","USDT",0.001,0.1,0.1,70000,5,0],"SLPUSDT":["SLP","USDT",1e-7,1,1,110000000,5,0],"ZORAUSDT":["ZORA","USDT",0.000001,1,1,11000000,5,0],"TAGUSDT":["TAG","USDT",1e-7,1,1,80000000,5,0],"ESPORTSUSDT":["ESPORTS","USDT",0.000001,1,1,5000000,5,0],"TREEUSDT":["TREE","USDT",0.00001,1,1,1300000,5,0],"PLAYUSDT":["PLAY","USDT",0.000001,1,1,9000000,5,0],"NAORISUSDT":["NAORIS","USDT",0.00001,1,1,3000000,5,0],"TOWNSUSDT":["TOWNS","USDT",1e-7,1,1,30000000,5,0],"PROVEUSDT":["PROVE","USDT",0.0001,0.1,0.1,400000,5,0],"ALLUSDT":["ALL","USDT",0.0001,1,10,50000,5,0],"INUSDT":["IN","USDT",0.00001,1,1,2000000,5,0],"CARVUSDT":["CARV","USDT",0.00001,1,1,2000000,5,0],"AIOUSDT":["AIO","USDT",0.00001,1,1,1300000,5,0],"XNYUSDT":["XNY","USDT",0.000001,1,1,13000000,5,0],"USELESSUSDT":["USELESS","USDT",0.00001,1,1,2000000,5,0],"SAPIENUSDT":["SAPIEN","USDT",0.00001,1,1,700000,5,0],"XPLUSDT":["XPL","USDT",0.00001,1,1,2000000,5,0],"WLFIUSDT":["WLFI","USDT",0.000001,1,1,8000000,5,0],"BIOUSDC":["BIO","USDC",0.00001,1,1,3000000,5,0],"SOMIUSDT":["SOMI","USDT",0.0001,1,1,600000,5,0],"BASUSDT":["BAS","USDT",0.000001,1,1,4000000,5,0],"BTRUSDT":["BTR","USDT",0.00001,1,1,3000000,5,0],"HEMIUSDT":["HEMI","USDT",0.000001,1,1,13000000,5,0],"LINEAUSDT":["LINEA","USDT",0.000001,1,1,30000000,5,0],"QUSDT":["Q","USDT",0.00001,1,1,5000000,5,0],"ARIAUSDT":["ARIA","USDT",0.00001,1,1,2000000,5,0],"TAKEUSDT":["TAKE","USDT",0.00001,1,1,2100000,5,0],"WLFIUSDC":["WLFI","USDC",0.000001,1,1,2000000,5,0],"OPENUSDT":["OPEN","USDT",0.00001,1,1,600000,5,0],"FLOCKUSDT":["FLOCK","USDT",0.00001,1,1,2000000,5,0],"SKYUSDT":["SKY","USDT",0.00001,1,1,5000000,5,0],"AVNTUSDT":["AVNT","USDT",0.00001,1,1,700000,5,0],"HOLOUSDT":["HOLO","USDT",0.00001,1,1,1000000,5,0],"XPINUSDT":["XPIN","USDT",1e-7,1,1,70000000,5,0],"UBUSDT":["UB","USDT",0.00001,1,1,800000,5,0],"ZKCUSDT":["ZKC","USDT",0.00001,1,1,2000000,5,0],"TOSHIUSDT":["TOSHI","USDT",1e-7,1,1,600000000,5,0],"STBLUSDT":["STBL","USDT",0.00001,1,1,3000000,5,0],"0GUSDT":["0G","USDT",0.00001,1,1,400000,5,0],"BARDUSDT":["BARD","USDT",0.00001,1,1,500000,5,0],"ASTERUSDT":["ASTER","USDT",0.0001,1,1,400000,5,0],"TRADOORUSDT":["TRADOOR","USDT",0.0001,1,1,110000,5,0],"BLESSUSDT":["BLESS","USDT",0.000001,1,1,10000000,5,0],"FLUIDUSDT":["FLUID","USDT",0.001,0.1,0.1,70000,5,0],"COAIUSDT":["COAI","USDT",0.0001,1,1,300000,5,0],"HANAUSDT":["HANA","USDT",0.00001,1,1,5000000,5,0],"MIRAUSDT":["MIRA","USDT",0.00001,1,1,2000000,5,0],"AKEUSDT":["AKE","USDT",1e-7,1,1,40000000,5,0],"ORDERUSDT":["ORDER","USDT",0.00001,1,1,2000000,5,0],"LIGHTUSDT":["LIGHT","USDT",0.0001,1,1,400000,5,0],"XANUSDT":["XAN","USDT",0.000001,1,1,7000000,5,0],"FFUSDT":["FF","USDT",0.00001,1,1,2000000,5,0],"EDENUSDT":["EDEN","USDT",0.00001,1,1,1400000,5,0],"NOMUSDT":["NOM","USDT",0.000001,1,1,30000000,5,0],"TRUTHUSDT":["TRUTH","USDT",0.000001,1,1,6000000,5,0],"2ZUSDT":["2Z","USDT",0.00001,1,1,3000000,5,0],"EVAAUSDT":["EVAA","USDT",0.0001,0.1,0.1,130000,5,0],"KGENUSDT":["KGEN","USDT",0.00001,1,1,600000,5,0],"4USDT":["4","USDT",0.000001,1,1,5000000,5,0],"GIGGLEUSDT":["GIGGLE","USDT",0.01,0.01,0.01,5000,5,0],"MONUSDT":["MON","USDT",0.000001,1,1,5000000,5,0],"YBUSDT":["YB","USDT",0.00001,1,1,800000,5,0],"METUSDT":["MET","USDT",0.0001,1,1,500000,5,0],"EULUSDT":["EUL","USDT",0.0001,0.1,0.1,60000,5,0],"ENSOUSDT":["ENSO","USDT",0.0001,0.1,0.1,100000,5,0],"CLOUSDT":["CLO","USDT",0.00001,1,1,900000,5,0],"RECALLUSDT":["RECALL","USDT",0.00001,1,1,2000000,5,0],"ZBTUSDT":["ZBT","USDT",0.00001,1,1,800000,5,0],"LABUSDT":["LAB","USDT",0.00001,1,1,1300000,5,0],"RIVERUSDT":["RIVER","USDT",0.0001,0.1,0.1,50000,5,0],"币安人生USDT":["币安人生","USDT",0.0001,1,1,600000,5,0],"BLUAIUSDT":["BLUAI","USDT",0.000001,1,1,5000000,5,0],"TURTLEUSDT":["TURTLE","USDT",0.00001,1,1,1100000,5,0],"APRUSDT":["APR","USDT",0.00001,1,1,1200000,5,0],"ONUSDT":["ON","USDT",0.00001,1,1,800000,5,0],"KITEUSDT":["KITE","USDT",0.00001,1,1,2000000,5,0],"ATUSDT":["AT","USDT",0.00001,1,1,600000,5,0],"CCUSDT":["CC","USDT",0.00001,1,1,3000000,5,0],"MMTUSDT":["MMT","USDT",0.0001,1,1,500000,5,0],"TRUSTUSDT":["TRUST","USDT",0.00001,1,1,900000,5,0],"UAIUSDT":["UAI","USDT",0.00001,1,1,400000,5,0],"FOLKSUSDT":["FOLKS","USDT",0.001,0.1,0.1,40000,5,0],"STABLEUSDT":["STABLE","USDT",0.00001,1,1,9000000,5,0],"JCTUSDT":["JCT","USDT",0.000001,1,1,40000000,5,0],"ALLOUSDT":["ALLO","USDT",0.00001,1,1,500000,5,0],"CLANKERUSDT":["CLANKER","USDT",0.01,0.01,0.01,5000,5,0],"BEATUSDT":["BEAT","USDT",0.00001,1,1,700000,5,0],"PIEVERSEUSDT":["PIEVERSE","USDT",0.0001,1,1,100000,5,0],"SENTUSDT":["SENT","USDT",0.00001,1,1,6000000,5,0],"ZECUSDC":["ZEC","USDC",0.01,0.001,0.001,900,5,0],"IRYSUSDT":["IRYS","USDT",0.00001,1,1,5000000,5,0],"POWERUSDT":["POWER","USDT",0.00001,1,1,800000,5,0],"WETUSDT":["WET","USDT",0.00001,1,1,1000000,5,0],"NIGHTUSDT":["NIGHT","USDT",0.00001,1,1,5000000,5,0],"XAUUSDT":["XAU","USDT",0.01,0.001,0.001,1000,5,0],"USUSDT":["US","USDT",0.000001,1,1,9000000,5,0],"CYSUSDT":["CYS","USDT",0.00001,1,1,500000,5,0],"RAVEUSDT":["RAVE","USDT",0.00001,1,1,300000,5,0],"ZKPUSDT":["ZKP","USDT",0.00001,1,1,1300000,5,0],"LITUSDT":["LIT","USDT",0.0001,0.1,0.1,70000,5,0],"BREVUSDT":["BREV","USDT",0.00001,1,1,800000,5,0],"COLLECTUSDT":["COLLECT","USDT",0.00001,1,1,3000000,5,0],"MAGMAUSDT":["MAGMA","USDT",0.00001,1,1,300000,5,0],"XAGUSDT":["XAG","USDT",0.01,0.001,0.001,100000,5,0],"ZAMAUSDT":["ZAMA","USDT",0.00001,1,1,2000000,5,0],"FOGOUSDT":["FOGO","USDT",0.000001,1,1,20000000,5,0],"FRAXUSDT":["FRAX","USDT",0.0001,1,1,300000,5,0],"SPORTFUNUSDT":["SPORTFUN","USDT",0.00001,1,1,3000000,5,0],"AIAUSDT":["AIA","USDT",0.00001,1,1,1000000,5,0],"ACUUSDT":["ACU","USDT",0.00001,1,1,500000,5,0],"我踏马来了USDT":["我踏马来了","USDT",0.000001,1,1,7000000,5,0],"ELSAUSDT":["ELSA","USDT",0.00001,1,1,1200000,5,0],"SKRUSDT":["SKR","USDT",0.000001,1,1,8000000,5,0],"SPACEUSDT":["SPACE","USDT",0.000001,1,1,20000000,5,0],"FIGHTUSDT":["FIGHT","USDT",0.000001,1,1,20000000,5,0],"TSLAUSDT":["TSLA","USDT",0.01,0.01,0.01,2000,5,0],"BIRBUSDT":["BIRB","USDT",0.00001,1,1,1100000,5,0],"GWEIUSDT":["GWEI","USDT",0.00001,1,1,4000000,5,0],"XPTUSDT":["XPT","USDT",0.01,0.001,0.001,600,5,0],"XPDUSDT":["XPD","USDT",0.01,0.001,0.001,600,5,0],"MEGAUSDT":["MEGA","USDT",0.00001,1,1,2000000,5,0],"INXUSDT":["INX","USDT",0.000001,1,1,9000000,5,0],"INTCUSDT":["INTC","USDT",0.01,0.01,0.01,10000,5,0],"HOODUSDT":["HOOD","USDT",0.01,0.01,0.01,3800,5,0],"TRIAUSDT":["TRIA","USDT",0.000001,1,1,14000000,5,0],"MSTRUSDT":["MSTR","USDT",0.01,0.01,0.01,4000,5,0],"AMZNUSDT":["AMZN","USDT",0.01,0.01,0.01,2000,5,0],"CRCLUSDT":["CRCL","USDT",0.01,0.01,0.01,7000,5,0],"COINUSDT":["COIN","USDT",0.01,0.01,0.01,2000,5,0],"PLTRUSDT":["PLTR","USDT",0.01,0.01,0.01,2600,5,0],"ESPUSDT":["ESP","USDT",0.00001,1,1,1000000,5,0],"AZTECUSDT":["AZTEC","USDT",0.000001,1,1,5000000,5,0],"OPNUSDT":["OPN","USDT",0.00001,1,1,900000,5,0],"ROBOUSDT":["ROBO","USDT",0.000001,1,1,9000000,5,0],"KATUSDT":["KAT","USDT",0.000001,1,1,12000000,5,0],"MANTRAUSDT":["MANTRA","USDT",0.000001,1,1,13000000,5,0],"COPPERUSDT":["COPPER","USDT",0.001,0.1,0.1,70000,5,0],"龙虾USDT":["龙虾","USDT",0.00001,1,1,3000000,5,0],"EWYUSDT":["EWY","USDT",0.01,0.01,0.01,6000,5,0],"CFGUSDT":["CFG","USDT",0.00001,1,1,600000,5,0],"EWJUSDT":["EWJ","USDT",0.01,0.01,0.01,2100,5,0],"EDGEUSDT":["EDGE","USDT",0.0001,1,1,400000,5,0],"PAYPUSDT":["PAYP","USDT",0.01,0.01,0.01,6700,5,0],"METAUSDT":["META","USDT",0.01,0.01,0.01,700,5,0],"NVDAUSDT":["NVDA","USDT",0.01,0.01,0.01,3000,5,0],"GOOGLUSDT":["GOOGL","USDT",0.01,0.01,0.01,2000,5,0],"BSBUSDT":["BSB","USDT",0.00001,1,1,600000,5,0],"XAUTUSDT":["XAUT","USDT",0.01,0.001,0.001,200,5,0],"BASEDUSDT":["BASED","USDT",0.00001,1,1,1300000,5,0],"CLUSDT":["CL","USDT",0.01,0.01,0.01,50000,5,0],"BZUSDT":["BZ","USDT",0.01,0.01,0.01,30000,5,0],"NATGASUSDT":["NATGAS","USDT",0.001,0.1,0.1,300000,5,0],"PRLUSDT":["PRL","USDT",0.00001,1,1,600000,5,0],"QQQUSDT":["QQQ","USDT",0.01,0.01,0.01,2000,5,0],"SPYUSDT":["SPY","USDT",0.01,0.01,0.01,2000,5,0],"AAPLUSDT":["AAPL","USDT",0.01,0.01,0.01,2000,5,0],"TSMUSDT":["TSM","USDT",0.01,0.01,0.01,2000,5,0],"MUUSDT":["MU","USDT",0.01,0.01,0.01,1000,5,0],"SNDKUSDT":["SNDK","USDT",0.01,0.01,0.01,5500,5,0],"GENIUSUSDT":["GENIUS","USDT",0.0001,1,1,300000,5,0],"CHIPUSDT":["CHIP","USDT",0.00001,1,1,4000000,5,0],"MSFTUSDT":["MSFT","USDT",0.01,0.01,0.01,2000,5,0],"AVGOUSDT":["AVGO","USDT",0.01,0.01,0.01,1000,5,0],"BABAUSDT":["BABA","USDT",0.01,0.01,0.01,4000,5,0],"OPGUSDT":["OPG","USDT",0.0001,1,1,600000,5,0],"AIGENSYNUSDT":["AIGENSYN","USDT",0.00001,1,1,3000000,5,0],"AMDUSDT":["AMD","USDT",0.01,0.01,0.01,2000,5,0],"QCOMUSDT":["QCOM","USDT",0.01,0.01,0.01,2000,5,0],"USARUSDT":["USAR","USDT",0.001,0.01,0.01,18000,5,0],"BILLUSDT":["BILL","USDT",0.000001,1,1,9000000,5,0],"PHAROSUSDT":["PHAROS","USDT",0.0001,1,1,150000,5,0],"STARUSDT":["STAR","USDT",0.00001,1,1,1100000,5,0],"LITEUSDT":["LITE","USDT",0.01,0.01,0.01,550,5,0],"ORCLUSDT":["ORCL","USDT",0.01,0.01,0.01,3000,5,0],"DISUSDT":["DIS","USDT",0.01,0.01,0.01,4000,5,0],"UBERUSDT":["UBER","USDT",0.01,0.01,0.01,2000,5,0],"CSCOUSDT":["CSCO","USDT",0.01,0.01,0.01,2000,5,0],"HDUSDT":["HD","USDT",0.01,0.01,0.01,1500,5,0],"SOXLUSDT":["SOXL","USDT",0.01,0.01,0.01,5000,5,0],"MRVLUSDT":["MRVL","USDT",0.01,0.01,0.01,3000,5,0],"CRWVUSDT":["CRWV","USDT",0.01,0.01,0.01,4500,5,0],"WMTUSDT":["WMT","USDT",0.01,0.01,0.01,2000,5,0],"JPMUSDT":["JPM","USDT",0.01,0.01,0.01,1500,5,0],"VUSDT":["V","USDT",0.01,0.01,0.01,1500,5,0],"BRKBUSDT":["BRKB","USDT",0.01,0.01,0.01,600,5,0],"FLNCUSDT":["FLNC","USDT",0.001,0.01,0.01,23000,5,0],"DRAMUSDT":["DRAM","USDT",0.01,0.01,0.01,6800,5,0],"RKLBUSDT":["RKLB","USDT",0.01,0.01,0.01,5700,5,0],"CBRSUSDT":["CBRS","USDT",0.01,0.01,0.01,2000,5,0],"SPCXUSDT":["SPCX","USDT",0.01,0.01,0.01,30000,5,0],"OPENAIUSDT":["OPENAI","USDT",0.01,0.01,0.01,400,5,0],"NBISUSDT":["NBIS","USDT",0.01,0.01,0.01,2000,5,0],"WDCUSDT":["WDC","USDT",0.01,0.01,0.01,800,5,0],"ARMUSDT":["ARM","USDT",0.01,0.01,0.01,2000,5,0],"BEUSDT":["BE","USDT",0.01,0.01,0.01,1500,5,0],"COHRUSDT":["COHR","USDT",0.01,0.01,0.01,1000,5,0],"CTRUSDT":["CTR","USDT",0.000001,1,1,7000000,5,0],"QNTXUSDT":["QNTX","USDT",0.01,0.01,0.01,4000,5,0],"SLXUSDT":["SLX","USDT",0.00001,1,1,1100000,5,0],"LLYUSDT":["LLY","USDT",0.01,0.01,0.01,2000,5,0],"NVOUSDT":["NVO","USDT",0.01,0.01,0.01,2800,5,0],"BBXUSDT":["BBX","USDT",0.001,0.01,0.01,14000,5,0],"NOKUSDT":["NOK","USDT",0.001,0.01,0.01,37000,5,0],"EWTUSDT":["EWT","USDT",0.01,0.01,0.01,2000,5,0],"ASTSUSDT":["ASTS","USDT",0.01,0.01,0.01,4100,5,0],"SKHYNIXUSDT":["SKHYNIX","USDT",0.01,0.01,0.01,2000,5,0],"SAMSUNGUSDT":["SAMSUNG","USDT",0.01,0.01,0.01,2000,5,0],"HYUNDAIUSDT":["HYUNDAI","USDT",0.01,0.01,0.01,2000,5,0],"DELLUSDT":["DELL","USDT",0.01,0.01,0.01,2000,5,0],"IBMUSDT":["IBM","USDT",0.01,0.01,0.01,2000,5,0],"NOWUSDT":["NOW","USDT",0.01,0.01,0.01,2000,5,0],"CRMUSDT":["CRM","USDT",0.01,0.01,0.01,2000,5,0],"IRENUSDT":["IREN","USDT",0.01,0.01,0.01,9400,5,0],"ONDSUSDT":["ONDS","USDT",0.001,0.01,0.01,12000,5,0],"ZESTUSDT":["ZEST","USDT",0.00001,1,1,600000,5,0],"BTWUSDT":["BTW","USDT",0.0001,1,1,1000000,5,0],"BXUSDT":["BX","USDT",0.01,0.01,0.01,4000,5,0],"HPEUSDT":["HPE","USDT",0.01,0.01,0.01,3500,5,0],"AMATUSDT":["AMAT","USDT",0.01,0.01,0.01,2000,5,0],"CRWDUSDT":["CRWD","USDT",0.01,0.01,0.01,2000,5,0],"CRDOUSDT":["CRDO","USDT",0.01,0.01,0.01,2000,5,0],"AAOIUSDT":["AAOI","USDT",0.01,0.01,0.01,2000,5,0],"IWMUSDT":["IWM","USDT",0.01,0.01,0.01,2000,5,0],"AXTIUSDT":["AXTI","USDT",0.01,0.01,0.01,7300,5,0],"NFLXUSDT":["NFLX","USDT",0.01,0.01,0.01,4100,5,0],"COSTUSDT":["COST","USDT",0.01,0.01,0.01,2000,5,0],"URNMUSDT":["URNM","USDT",0.01,0.01,0.01,2000,5,0],"HIMSUSDT":["HIMS","USDT",0.01,0.01,0.01,15000,5,0],"EBAYUSDT":["EBAY","USDT",0.01,0.01,0.01,2000,5,0],"ZMUSDT":["ZM","USDT",0.01,0.01,0.01,2000,5,0],"DKNGUSDT":["DKNG","USDT",0.01,0.01,0.01,5000,5,0],"RIVNUSDT":["RIVN","USDT",0.01,0.01,0.01,5900,5,0],"GMEUSDT":["GME","USDT",0.01,0.01,0.01,5400,5,0],"XLEUSDT":["XLE","USDT",0.01,0.01,0.01,2000,5,0],"EWZUSDT":["EWZ","USDT",0.01,0.01,0.01,2000,5,0],"BMNRUSDT":["BMNR","USDT",0.01,0.01,0.01,22000,5,0],"UVXYUSDT":["UVXY","USDT",0.01,0.01,0.01,8500,5,0],"ADBEUSDT":["ADBE","USDT",0.01,0.01,0.01,2000,5,0],"GLWUSDT":["GLW","USDT",0.01,0.01,0.01,2000,5,0],"STXXUSDT":["STXX","USDT",0.01,0.01,0.01,2000,5,0],"ASMLUSDT":["ASML","USDT",0.01,0.01,0.01,2000,5,0],"REUSDT":["RE","USDT",0.0001,1,1,200000,5,0],"LRCXUSDT":["LRCX","USDT",0.01,0.01,0.01,2000,5,0],"KLACUSDT":["KLAC","USDT",0.01,0.01,0.01,2000,5,0],"ALABUSDT":["ALAB","USDT",0.01,0.01,0.01,2000,5,0],"SMCIUSDT":["SMCI","USDT",0.01,0.01,0.01,2000,5,0],"CIENUSDT":["CIEN","USDT",0.01,0.01,0.01,2000,5,0],"KORUUSDT":["KORU","USDT",0.001,0.01,0.01,40000,5,0],"SONYUSDT":["SONY","USDT",0.01,0.01,0.01,4800,5,0],"ARXUSDT":["ARX","USDT",0.0001,1,1,500000,5,0],"MVLLUSDT":["MVLL","USDT",0.001,0.01,0.01,14000,5,0],"TQQQUSDT":["TQQQ","USDT",0.01,0.01,0.01,5000,5,0],"SQQQUSDT":["SQQQ","USDT",0.01,0.01,0.01,9800,5,0],"OUSDT":["O","USDT",0.0001,1,1,200000,5,0],"CAPUSDT":["CAP","USDT",0.00001,1,1,3000000,5,0],"GRAMUSDT":["GRAM","USDT",0.0001,0.1,0.1,200000,5,0],"STRCUSDT":["STRC","USDT",0.01,0.01,0.01,2000,5,0],"CATUSDT":["CAT","USDT",0.01,0.01,0.01,2000,5,0],"TXNUSDT":["TXN","USDT",0.01,0.01,0.01,2000,5,0],"FLEXUSDT":["FLEX","USDT",0.01,0.01,0.01,2000,5,0],"TERUSDT":["TER","USDT",0.01,0.01,0.01,2000,5,0],"TTWOUSDT":["TTWO","USDT",0.01,0.01,0.01,2000,5,0],"KSTRUSDT":["KSTR","USDT",0.01,0.01,0.01,6800,5,0],"BSPUSDT":["BSP","USDT",0.01,0.01,0.01,3000,5,0],"DATAIPUSDT":["DATAIP","USDT",0.00001,1,1,400000,5,0],"DATAIPUSDC":["DATAIP","USDC",0.00001,1,1,300000,5,0],"BOTUSDT":["BOT","USDT",0.01,0.01,0.01,10000,5,0],"WENUSDT":["WEN","USDT",0.001,0.01,0.01,30000,5,0],"INTWUSDT":["INTW","USDT",0.001,0.01,0.01,10000,5,0],"SNXXUSDT":["SNXX","USDT",0.01,0.01,0.01,25000,5,0],"XBIUSDT":["XBI","USDT",0.01,0.01,0.01,2000,5,0],"BNCUSDT":["BNC","USDT",0.001,0.01,0.01,100000,5,0],"FWDIUSDT":["FWDI","USDT",0.001,0.01,0.01,80000,5,0],"GEVUSDT":["GEV","USDT",0.01,0.01,0.01,2000,5,0],"VRTUSDT":["VRT","USDT",0.01,0.01,0.01,2000,5,0],"SNOWUSDT":["SNOW","USDT",0.01,0.01,0.01,2000,5,0],"APPUSDT":["APP","USDT",0.01,0.01,0.01,2000,5,0],"SKHYUSDT":["SKHY","USDT",0.01,0.01,0.01,2300,5,0],"MUUUSDT":["MUU","USDT",0.01,0.01,0.01,20000,5,0],"SOXSUSDT":["SOXS","USDT",0.01,0.01,0.01,9300,5,0],"TZAUSDT":["TZA","USDT",0.01,0.01,0.01,3000,5,0],"MINIMAXUSDT":["MINIMAX","USDT",0.01,0.01,0.01,12000,5,0],"ZHIPUUSDT":["ZHIPU","USDT",0.01,0.01,0.01,2000,5,0],"HK0700USDT":["HK0700","USDT",0.01,0.01,0.01,2000,5,0],"HK1810USDT":["HK1810","USDT",0.01,0.01,0.01,8000,5,0],"TENCENTUSDT":["TENCENT","USDT",0.01,0.01,0.01,4000,5,0],"SHAZUSDT":["SHAZ","USDT",0.01,0.01,0.01,3000,5,0],"SOFIUSDT":["SOFI","USDT",0.01,0.01,0.01,12000,5,0],"PANWUSDT":["PANW","USDT",0.01,0.01,0.01,2000,5,0],"PENGUSDT":["PENG","USDT",0.01,0.01,0.01,4000,5,0],"POPMARTUSDT":["POPMART","USDT",0.01,0.01,0.01,10000,5,0],"TMFUSDT":["TMF","USDT",0.01,0.01,0.01,4000,5,0],"TBTUSDT":["TBT","USDT",0.01,0.01,0.01,4000,5,0],"BITOUSDT":["BITO","USDT",0.01,0.01,0.01,15000,5,0],"PYPLUSDT":["PYPL","USDT",0.01,0.01,0.01,2000,5,0],"GSUSDT":["GS","USDT",0.01,0.01,0.01,2000,5,0],"SMHUSDT":["SMH","USDT",0.01,0.01,0.01,2000,5,0],"GRVTUSDT":["GRVT","USDT",0.0001,1,1,400000,5,0],"GIGADEVUSDT":["GIGADEV","USDT",0.01,0.01,0.01,2000,5,0],"KOUSDT":["KO","USDT",0.01,0.01,0.01,2000,5,0],"RDDTUSDT":["RDDT","USDT",0.01,0.01,0.01,2000,5,0],"KUAISHOUUSDT":["KUAISHOU","USDT",0.001,0.01,0.01,30000,5,0],"MEITUANUSDT":["MEITUAN","USDT",0.001,0.01,0.01,10000,5,0],"CSOPSKHYNIX2LUSDT":["CSOPSKHYNIX2L","USDT",0.001,0.01,0.01,80000,5,0],"CSOPSAMSUNG2LUSDT":["CSOPSAMSUNG2L","USDT",0.001,0.01,0.01,20000,5,0],"DOSUSDT":["DOS","USDT",0.00001,1,1,300000,5,0],"ZHONGJIUSDT":["ZHONGJI","USDT",0.01,0.01,0.01,2000,5,0],"SAMSUNGEMUSDT":["SAMSUNGEM","USDT",0.01,0.01,0.01,2000,5,0],"HANMIUSDT":["HANMI","USDT",0.01,0.01,0.01,2000,5,0],"LGELECTRONICSUSDT":["LGELECTRONICS","USDT",0.01,0.01,0.01,2000,5,0],"NAVERUSDT":["NAVER","USDT",0.01,0.01,0.01,2000,5,0],"KODEX200USDT":["KODEX200","USDT",0.01,0.01,0.01,2000,5,0],"GDXUSDT":["GDX","USDT",0.01,0.01,0.01,2000,5,0],"NETUSDT":["NET","USDT",0.01,0.01,0.01,2000,5,0],"VSTUSDT":["VST","USDT",0.01,0.01,0.01,2000,5,0],"SHOPUSDT":["SHOP","USDT",0.01,0.01,0.01,2000,5,0],"LYTEUSDT":["LYTE","USDT",0.01,0.01,0.01,10000,5,0],"CXMTUSDT":["CXMT","USDT",0.001,0.01,0.01,60000,5,0],"UNITREEUSDT":["UNITREE","USDT",0.01,0.01,0.01,2000,5,0],"SKUUUSDT":["SKUU","USDT",0.01,0.01,0.01,20000,5,0],"SKDDUSDT":["SKDD","USDT",0.001,0.01,0.01,40000,5,0],"RAMUSDT":["RAM","USDT",0.001,0.01,0.01,30000,5,0],"DJTUSDT":["DJT","USDT",0.001,0.01,0.01,40000,5,0],"MRNAUSDT":["MRNA","USDT",0.01,0.01,0.01,3000,5,0],"TEMUSDT":["TEM","USDT",0.01,0.01,0.01,6000,5,0],"MRKUSDT":["MRK","USDT",0.01,0.01,0.01,2000,5,0],"IONQUSDT":["IONQ","USDT",0.01,0.01,0.01,10000,5,0],"MARAUSDT":["MARA","USDT",0.001,0.01,0.01,40000,5,0],"PDDUSDT":["PDD","USDT",0.01,0.01,0.01,2000,5,0],"牛来USDT":["牛来","USDT",0.00001,1,1,1000000,5,0],"HK0625USDT":["HK0625","USDT",0.01,0.01,0.01,2000,5,0],"MARSCOINUSDT":["MARSCOIN","USDT",0.00001,1,1,1500000,5,0],"NVDLUSDT":["NVDL","USDT",0.001,0.01,0.01,7000,5,0],"TSLLUSDT":["TSLL","USDT",0.001,0.01,0.01,20000,5,0],"DDOGUSDT":["DDOG","USDT",0.01,0.01,0.01,2000,5,0],"TEAMUSDT":["TEAM","USDT",0.01,0.01,0.01,2000,5,0],"MDBUSDT":["MDB","USDT",0.01,0.01,0.01,2000,5,0],"ZSUSDT":["ZS","USDT",0.01,0.01,0.01,2000,5,0],"GTLBUSDT":["GTLB","USDT",0.01,0.01,0.01,2000,5,0],"GPROUSDT":["GPRO","USDT",0.001,0.01,0.01,100000,5,0],"BYDUSDT":["BYD","USDT",0.001,0.01,0.01,20000,5,0],"HK0992USDT":["HK0992","USDT",0.01,0.01,0.01,4000,5,0],"PONSUSDT":["PONS","USDT",0.0001,1,1,400000,5,0],"哈基米USDT":["哈基米","USDT",0.00001,1,1,2000000,5,0],"PATHUSDT":["PATH","USDT",0.001,0.01,0.01,2000,5,0],"AMCUSDT":["AMC","USDT",0.001,0.01,0.01,2000,5,0],"CYPHUSDT":["CYPH","USDT",0.001,0.01,0.01,42000,5,0],"ANETUSDT":["ANET","USDT",0.01,0.01,0.01,2000,5,0],"HUTUSDT":["HUT","USDT",0.01,0.01,0.01,2000,5,0],"APLDUSDT":["APLD","USDT",0.01,0.01,0.01,2000,5,0],"AGPUUSDT":["AGPU","USDT",0.001,0.01,0.01,2000,5,0],"USDBRLUSDT":["USDBRL","USDT",0.0001,0.01,0.01,50000,5,0],"MOONSHOTUSDT":["MOONSHOT","USDT",0.01,0.01,0.01,7000,5,0],"OURAUSDT":["OURA","USDT",0.01,0.01,0.01,15000,5,0],"OKLOUSDT":["OKLO","USDT",0.01,0.01,0.01,10000,5,0],"TWSTUSDT":["TWST","USDT",0.01,0.01,0.01,3000,5,0],"CVNAUSDT":["CVNA","USDT",0.01,0.01,0.01,8000,5,0],"RUMUSDT":["RUM","USDT",0.001,0.01,0.01,50000,5,0],"XOMUSDT":["XOM","USDT",0.01,0.01,0.01,3000,5,0],"CRMLUSDT":["CRML","USDT",0.001,0.01,0.01,50000,5,0],"BWETUSDT":["BWET","USDT",0.01,0.01,0.01,500,5,0],"ACNUSDT":["ACN","USDT",0.01,0.01,0.01,2000,5,0],"MPUSDT":["MP","USDT",0.01,0.01,0.01,10000,5,0],"SECZUSDT":["SECZ","USDT",0.001,0.01,0.01,40000,5,0],"UNHUSDT":["UNH","USDT",0.01,0.01,0.01,1500,5,0],"NKEUSDT":["NKE","USDT",0.01,0.01,0.01,15000,5,0],"CTUSDT":["CT","USDT",0.00001,1,1,200000,5,0],"USDEXUSDT":["USDEX","USDT",0.001,0.01,0.01,35000,5,0],"VKTXUSDT":["VKTX","USDT",0.01,0.01,0.01,15000,5,0],"MCDUSDT":["MCD","USDT",0.01,0.01,0.01,2000,5,0],"AKAMUSDT":["AKAM","USDT",0.01,0.01,0.01,4500,5,0],"ZCSHUSDT":["ZCSH","USDT",0.01,0.01,0.01,25000,5,0],"MSTUUSDT":["MSTU","USDT",0.001,0.01,0.01,20000,5,0],"SNPSUSDT":["SNPS","USDT",0.01,0.01,0.01,1200,5,0],"RDWUSDT":["RDW","USDT",0.001,0.01,0.01,28000,5,0],"CEGUSDT":["CEG","USDT",0.01,0.01,0.01,1800,5,0],"BACUSDT":["BAC","USDT",0.01,0.01,0.01,9000,5,0],"IBKRUSDT":["IBKR","USDT",0.01,0.01,0.01,5500,5,0],"MDTUSDT":["MDT","USDT",0.01,0.01,0.01,5500,5,0],"PREDICTUSDT":["PREDICT","USDT",0.0001,1,1,50000,5,0],"EIDOUSDT":["EIDO","USDT",0.001,0.01,0.01,50000,5,0],"EQTUSDT":["EQT","USDT",0.01,0.01,0.01,9000,5,0],"STMUSDT":["STM","USDT",0.01,0.01,0.01,10000,5,0],"ABBVUSDT":["ABBV","USDT",0.01,0.01,0.01,1500,5,0],"EWZSUSDT":["EWZS","USDT",0.001,0.01,0.01,20000,5,0],"SMRUSDT":["SMR","USDT",0.001,0.01,0.01,30000,5,0],"OXYUSDT":["OXY","USDT",0.01,0.01,0.01,7500,5,0],"AMGNUSDT":["AMGN","USDT",0.01,0.01,0.01,1000,5,0],"PFEUSDT":["PFE","USDT",0.01,0.01,0.01,15000,5,0],"MELIUSDT":["MELI","USDT",0.01,0.01,0.01,250,5,0],"HYPEUSDC":["HYPE","USDC",0.001,0.01,0.01,20000,5,0],"TRXUSDC":["TRX","USDC",0.00001,1,1,5000000,5,0],"NUUSDT":["NU","USDT",0.01,0.01,0.01,20000,5,0],"FRHCUSDT":["FRHC","USDT",0.01,0.01,0.01,2500,5,0],"ANTUSDT":["ANT","USDT",0.01,0.01,0.01,5000,5,0],"SOXXUSDT":["SOXX","USDT",0.01,0.01,0.01,1000,5,0],"IGVUSDT":["IGV","USDT",0.01,0.01,0.01,5000,5,0],"ARTYUSDT":["ARTY","USDT",0.01,0.01,0.01,7000,5,0],"IBITUSDT":["IBIT","USDT",0.01,0.01,0.01,10000,5,0],"CCJUSDT":["CCJ","USDT",0.01,0.01,0.01,6000,5,0],"ETNUSDT":["ETN","USDT",0.01,0.01,0.01,1400,5,0],"JNJUSDT":["JNJ","USDT",0.01,0.01,0.01,1800,5,0],"AMDLUSDT":["AMDL","USDT",0.01,0.01,0.01,8300,5,0],"NIOUSDT":["NIO","USDT",0.001,0.01,0.01,150000,5,0],"XIAOMIUSDT":["XIAOMI","USDT",0.001,0.01,0.01,130000,5,0],"HK1888USDT":["HK1888","USDT",0.01,0.01,0.01,20000,5,0],"MEDIATEKUSDT":["MEDIATEK","USDT",0.01,0.01,0.01,4500,5,0],"FOXCONNUSDT":["FOXCONN","USDT",0.001,0.01,0.01,75000,5,0],"ASEUSDT":["ASE","USDT",0.01,0.01,0.01,33000,5,0],"DAMDUSDT":["DAMD","USDT",0.01,0.01,0.01,40000,5,0],"NVDUSDT":["NVD","USDT",0.001,0.01,0.01,115000,5,0],"ANDDUSDT":["ANDD","USDT",0.001,0.01,0.01,60000,5,0],"ANUUUSDT":["ANUU","USDT",0.01,0.01,0.01,20000,5,0],"EURUSDUSDC":["EURUSD","USDC",0.00001,0.01,0.01,250000,5,0],"GBPUSDUSDC":["GBPUSD","USDC",0.00001,0.01,0.01,250000,5,0],"USDJPYUSDC":["USDJPY","USDC",0.001,0.001,0.001,1500,5,0],"TSMCUSDT":["TSMC","USDT",0.01,0.01,0.01,7500,5,0],"JDUSDT":["JD","USDT",0.01,0.01,0.01,40000,5,0],"RBLXUSDT":["RBLX","USDT",0.01,0.01,0.01,8500,5,0],"FTNTUSDT":["FTNT","USDT",0.01,0.01,0.01,2700,5,0],"IVVUSDT":["IVV","USDT",0.01,0.01,0.01,650,5,0],"BTCUSD_PERP":["BTC","USD",0.1,1,1,60000,0,100],"AAVEUSD_PERP":["AAVE","USD",0.01,1,1,5000,0,10],"ADAUSD_PERP":["ADA","USD",0.0001,1,1,20000,0,10],"AVAXUSD_PERP":["AVAX","USD",0.01,1,1,8000,0,10],"BCHUSD_PERP":["BCH","USD",0.01,1,1,20000,0,10],"BNBUSD_PERP":["BNB","USD",0.01,1,1,25000,0,10],"DOGEUSD_PERP":["DOGE","USD",0.00001,1,1,30000,0,10],"DOTUSD_PERP":["DOT","USD",0.001,1,1,50000,0,10],"ETCUSD_PERP":["ETC","USD",0.001,1,1,5000,0,10],"ETHUSD_PERP":["ETH","USD",0.01,1,1,500000,0,10],"FILUSD_PERP":["FIL","USD",0.001,1,1,6564,0,10],"LINKUSD_PERP":["LINK","USD",0.001,1,1,25000,0,10],"LTCUSD_PERP":["LTC","USD",0.01,1,1,8000,0,10],"NEARUSD_PERP":["NEAR","USD",0.001,1,1,5000,0,10],"SOLUSD_PERP":["SOL","USD",0.01,1,1,10000,0,10],"SUIUSD_PERP":["SUI","USD",0.0001,1,1,1000,0,10],"TRXUSD_PERP":["TRX","USD",0.00001,1,1,25000,0,10],"UNIUSD_PERP":["UNI","USD",0.001,1,1,5000,0,10],"XLMUSD_PERP":["XLM","USD",0.00001,1,1,5000,0,10],"XRPUSD_PERP":["XRP","USD",0.0001,1,1,40000,0,10]};
+</script><script>
+(()=>{
+'use strict';
+const E=Engine,$=id=>document.getElementById(id),F=Number.isFinite,fmt=(v,n=2)=>F(v)?v.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n}):'—';
+const KST=t=>F(t)?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t))+' KST':'—';
+const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const BASE={Coin:'https://dapi.binance.com',Perp:'https://fapi.binance.com',Spot:'https://data-api.binance.vision'},PREFIX={Coin:"/dapi/v1",Perp:'/fapi/v1',Spot:'/api/v3'};
+let cfg={...E.defaults,fee:4},analysis=null,quote=null,ctx={},dataset=null,scanRows=[],btRows=[],btTrades=[],busy=false,tab='detail',tf='5m',autoTimer=null,universeCache={};
+const mode=()=>$('source').value,market=()=>$('market').value,symbol=()=>$('symbol').value.trim().toUpperCase();
+function notice(id,msg,type=''){const el=$(id);el.className='notice'+(type?' '+type:'');el.textContent=msg}
+function status(msg,type=''){const el=$('status');el.className='status'+(type?' '+type:'');el.textContent=msg}
+function metric(title,val,cls=''){return '<div class="metric"><small>'+esc(title)+'</small><strong class="'+esc(cls)+'">'+esc(val)+'</strong></div>'}
+function setBusy(v){busy=v;for(const id of ['connect','diagnose','scanBtn','btBtn','market','source','symbol','file','applyCfg','resetCfg'])$(id).disabled=v}
+const critical=e=>String(e.message).match(/HTTP (403|451|418|429)/);
+async function api(m,path,params={}){
+ const u=new URL(BASE[m]+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+ try{
+  const r=await fetch(u,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',signal:ctrl.signal});
+  if(!r.ok){if([403,451].includes(r.status))throw Error('HTTP '+r.status+': Binance 접근 제한. 프록시로 우회하지 않습니다.');if([418,429].includes(r.status))throw Error('HTTP '+r.status+': 요청 제한. 잠시 후 다시 시도하세요.');throw Error('HTTP '+r.status)}
+  const data=await r.json();if(data&&typeof data.code==='number'&&data.code<0)throw Error('Binance '+data.code+' '+data.msg);return data;
+ }catch(e){if(e.name==='AbortError')throw Error('요청 시간 초과. 네트워크를 확인하세요.');if(e instanceof TypeError)throw Error('직접 API 요청 실패: 네트워크·CORS·지역 제한 가능. API 진단을 실행하세요.');throw e}
+ finally{clearTimeout(timer)}
+}
+async function serverClock(m){const t=Number((await api(m,PREFIX[m]+'/time')).serverTime);if(!F(t))throw Error('서버 시간 응답 오류');return Math.floor(t/E.M5)*E.M5}
+async function loadRules(sym){
+ const coin=sym.endsWith('_PERP'),m=coin?'Coin':'Perp';
+ const info=await api(m,PREFIX[m]+'/exchangeInfo');ingest(info,coin);listRules()
+}
+function listRules(){
+ $('symbols').innerHTML=Object.keys(catalog).sort().map(k=>'<option value="'+esc(k)+'"></option>').join('')
+}
+async function getUniverse(m){
+ if(universeCache[m]&&Date.now()-universeCache[m].time<120000)return universeCache[m].rows;
+ const info=await api(m,PREFIX[m]+'/exchangeInfo'),ticks=await api(m,PREFIX[m]+'/ticker/24hr');
+ if(m==="Perp")ingest(info,false);
+ const allowed=new Set(info.symbols.filter(s=>s.status==='TRADING'&&(s.quoteAsset==='USDT'||m==='Perp'&&s.quoteAsset==='USDC')&&(m==='Perp'?['PERPETUAL','TRADIFI_PERPETUAL'].includes(s.contractType)&&s.marginAsset===s.quoteAsset:s.isSpotTradingAllowed!==false)).map(s=>s.symbol));
+ const rows=ticks.filter(t=>allowed.has(t.symbol)).map(t=>({symbol:t.symbol,volume:Number(t.quoteVolume),last:Number(t.lastPrice)})).filter(t=>F(t.volume)&&t.volume>=0&&F(t.last)&&t.last>0).sort((a,b)=>b.volume-a.volume);
+ if(!rows.length)throw Error('거래 가능 USDT 종목이 없습니다.');
+ universeCache[m]={time:Date.now(),rows};
+ $('symbols').replaceChildren(...rows.map(r=>{const e=document.createElement('option');e.value=r.symbol;return e}));
+ return rows;
+}
+async function candles(m,s,cutoff,count=960){
+ let end=cutoff-1,raw=[];
+ while(raw.length<count){
+  const limit=Math.min(1000,count-raw.length),part=await api(m,PREFIX[m]+'/klines',{symbol:s,interval:'5m',limit,endTime:end});
+  if(!Array.isArray(part)||!part.length)break;
+  raw=part.concat(raw);const prev=Number(part[0][0])-1;if(prev>=end||part.length<limit)break;end=prev;
+  if(raw.length<count)await new Promise(r=>setTimeout(r,180));
+ }
+ if(m==='Coin')raw=raw.map(r=>{const a=r.slice(),v=catalog[s]?.[7];a[7]=+r[5]*v;a[10]=+r[9]*v;return a});
+ const rows=E.parseKlines(raw,cutoff);if(!rows.length)throw Error('확정 5분봉 없음');return rows;
+}
+async function getBook(m,s){
+ const r=await api(m,PREFIX[m]+'/ticker/bookTicker',{symbol:s}),bid=Number(r.bidPrice),ask=Number(r.askPrice);
+ if(!F(bid)||!F(ask)||bid<=0||ask<bid)throw Error('유효한 호가 없음');
+ const mid=(ask+bid)/2;return {bid,ask,mid,spread:10000*(ask-bid)/mid};
+}
+async function getContext(s){
+ const out={},errors=[];
+ try{const p=await api('Perp','/fapi/v1/premiumIndex',{symbol:s});out.mark=Number(p.markPrice);out.funding=100*Number(p.lastFundingRate);out.next=Number(p.nextFundingTime)}
+ catch(e){errors.push('Mark/Funding: '+e.message);if(critical(e))return {out,errors}}
+ try{const p=await api('Perp','/fapi/v1/openInterest',{symbol:s});out.oi=Number(p.openInterest);
+ const h=await api('Perp','/futures/data/openInterestHist',{symbol:s,period:'5m',limit:13});
+ if(Array.isArray(h)&&h.length>=7){const a=h.slice().sort((a,b)=>Number(a.timestamp)-Number(b.timestamp)),z=a.at(-1),p=a.at(-7);if(Number(z.timestamp)-Number(p.timestamp)===1800000&&Number(p.sumOpenInterest)>0){out.oi30=100*(Number(z.sumOpenInterest)/Number(p.sumOpenInterest)-1);out.oiTime=Number(z.timestamp)}}
+ }catch(e){errors.push('OI: '+e.message)}
+ return {out,errors}
+}
+function parseCSV(text){
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(l=>l.trim());
+ if(lines.length>100001)throw Error('CSV 최대 100,000행');
+ const split=l=>l.split(',').map(x=>x.trim().replace(/^"|"$/g,''));
+ const head=split(lines[0]),lower=head.map(x=>x.toLowerCase()),ix=k=>lower.indexOf(k.toLowerCase());
+ let rows=[];
+ if(ix('End')>=0){
+  if(['Open','High','Low','Close','Volume'].some(k=>ix(k)<0))throw Error('CSV 필수 열: End, Open, High, Low, Close, Volume');
+  rows=lines.slice(1).map(l=>{const a=split(l);return {t:Date.parse(a[ix('End')]),o:a[ix('Open')],h:a[ix('High')],l:a[ix('Low')],c:a[ix('Close')],v:a[ix('Volume')],q:a[ix('QuoteVolume')],b:a[ix('TakerBuyQuote')]}})
+ }else{
+  // Official Binance archive: 12 cells, opening/closing timestamp. Convert microseconds if applicable.
+  const start=isNaN(Number(head[0]))?1:0;
+  rows=lines.slice(start).map(l=>{const a=split(l);if(a.length<11)return null;const raw=Number(a[6]);const t=raw>1e14?Math.floor(raw/1000)+1:raw+1;return {t,o:a[1],h:a[2],l:a[3],c:a[4],v:a[5],q:a[7],b:a[10]}}).filter(Boolean);
+ }
+ const d=E.regularize(rows,Date.now());if(!d.length)throw Error('유효한 5분봉 없음. End UTC 종료 시각을 확인하세요.');return d
+}
+async function loadData(count=960){
+ const s=mode(),m=market();
+ if(s==='demo'){const rows=E.demo();return {rows,cutoff:rows.at(-1).t,symbol:'SYNTHETIC',source:s,market:m}}
+ if(s==='csv'){const file=$('file').files[0];if(!file)throw Error('CSV 파일을 선택하세요.');const rows=parseCSV(await file.text());return {rows,cutoff:rows.at(-1).t,symbol:'CSV',source:s,market:m}}
+ const sym=symbol(),venue=m==='Perp'&&sym.endsWith('_PERP')?'Coin':m;
+ if(m==='Perp'){
+  if(!checked.has(sym))await loadRules(sym);
+  if(!Object.hasOwn(catalog,sym))throw Error('거래 중인 무기한 선물 종목을 확인하세요.');
+  sizeDesk()
+ }else if(!/^[A-Z0-9]{3,30}USDT$/.test(sym))throw Error('현물 USDT 종목을 확인하세요.');
+ const cutoff=await serverClock(venue),rows=await candles(venue,sym,cutoff,count);
+ return {rows,cutoff,symbol:sym,market:m,source:s}
+}
+function gate(z,d,book){
+ if(d.source!=='live')return '과거/가상 데이터';
+ if(z.t!==d.cutoff||!F(z.c))return '데이터 지연·누락';
+ if(!book)return '호가 미확인';
+ if(book.spread>cfg.spread)return '스프레드 초과';
+ if(!F(z.atr)||Math.abs(book.mid-z.c)>cfg.maxExtension*z.atr)return '현재 호가 이격';
+ return '후보 확인';
+}
+function setTab(next){tab=next;for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('active',b.dataset.tab===next);for(const id of ['detail','scan','backtest','help'])$(id).classList.toggle('hidden',id!==next);if(next==='detail')requestAnimationFrame(drawChart)}
+function clearOutputs(){
+ $('paired').innerHTML='';$('studyInfo').textContent='';
+ analysis=null;dataset=null;quote=null;ctx={};scanRows=[];btRows=[];btTrades=[];
+ $('assetTitle').textContent=mode()==='live'?symbol():'가상 / 과거 데이터';
+ $('timeLabel').textContent='기준 시각 없음';$('dataLabel').textContent='시장 분석';
+ $('metrics').innerHTML=metric('5분 확정 종가','—')+metric('15분 추세','—')+metric('거래량 배수','—')+metric('Taker 매수 비중','—');
+ $('context').innerHTML=metric('ATR(5m)','—')+metric('RSI(14)','—')+metric('최근 12봉 CVD 변화','—')+metric('스프레드','—');
+ $('contextNote').textContent='';notice('signals','연결 확인 · 조회 버튼으로 다시 분석하세요.');notice('risk','가격 데이터가 필요합니다.');
+ $('scanMetrics').innerHTML='';$('scanTable').innerHTML='<div class="empty">스캔을 실행하세요.</div>';$('scanStatus').textContent='';
+ $('btTable').innerHTML='<div class="empty">백테스트를 실행하세요.</div>';$('btStatus').textContent='신호 다음 봉 시가 진입, 구조 손절 및 목표 R.';$('tradesWrap').classList.add('hidden');
+ drawChart()
+}
+function updateSource(){
+ $('filewrap').classList.toggle('hidden',mode()!=='csv');$('auto').disabled=mode()!=='live';if(mode()!=='live')$('auto').checked=false;
+ $('symbol').disabled=mode()!=='live';$('side').querySelector('option[value="-1"]').disabled=market()==='Spot';if(market()==='Spot')$('side').value='1';
+ clearOutputs();status('연결 확인 전');notice('connection',mode()==='live'?'브라우저에서 직접 Binance에 연결합니다. 연결 확인 · 조회 버튼을 누르세요.':mode()==='demo'?'가상 데이터입니다. 실제 시장 가격이나 투자 신호가 아닙니다.':'CSV를 선택한 뒤 조회하세요. 현재 시세가 아닌 과거 데이터입니다.');$('diag').textContent='';
+}
+async function diagnose(){
+ if(frozen()||busy)return;setBusy(true);$('diag').textContent='API 주소 확인 중…';
+ const m=market();const lines=[];
+ try{
+  const cutoff=await serverClock(m);lines.push('서버 시간: 정상 ('+KST(cutoff)+')');
+  const sample=await candles(m,'BTCUSDT',cutoff,10);lines.push('BTCUSDT 확정봉: '+sample.filter(r=>F(r.c)).length+'개');
+  const b=await getBook(m,'BTCUSDT');lines.push('호가: 정상 (Spread '+fmt(b.spread,2)+' bps)');
+  $('diag').textContent=lines.join(' · ');status('직접 API 연결 정상','good');notice('connection','이 브라우저에서 공식 Binance API 직접 연결에 성공했습니다.','ok');
+ }catch(e){$('auto').checked=false;$('diag').textContent=lines.join(' · ')+(lines.length?' · ':'')+e.message;status('연결 불가','bad');notice('connection',e.message+' 접근 권한이 있는 네트워크 또는 CSV 모드만 사용하세요.','error')}
+ finally{setBusy(false);$('symbol').disabled=mode()!=='live'}
+}
+async function detail(){
+ if(frozen()||busy)return;setBusy(true);status('조회 중');notice('connection','데이터 조회 및 확정봉 분석 중…');quote=null;ctx={};
+ try{
+  const d=await loadData();dataset=d;analysis=E.signals(d.rows,cfg);
+  if(d.source==='live'){
+   try{quote=await getBook(d.symbol.endsWith('_PERP')?'Coin':d.market,d.symbol)}catch(e){ctx.errors=[e.message];if(critical(e)){$('auto').checked=false;renderDetail();status('호가 확인 제한','bad');notice('connection',e.message,'error');return}}
+   if(d.market==='Perp'&&!d.symbol.endsWith('_PERP')){const c=await getContext(d.symbol);ctx={...c.out,errors:[...(ctx.errors||[]),...c.errors]};if(c.errors.some(x=>/HTTP (403|451|418|429)/.test(x)))$('auto').checked=false}
+  }
+  status(d.source==='live'?'직접 API 연결 정상':d.source==='demo'?'가상 데이터':'과거 CSV',d.source==='live'?'good':'');
+  notice('connection',d.source==='live'?'Binance 공개 API 직접 연결 성공 · '+KST(Date.now())+' 조회':d.source==='demo'?'가상 데이터 — 실제 시장에 사용하지 마세요.':'과거 CSV 분석 — 실시간 데이터가 아닙니다.',d.source==='live'?'ok':'warn');
+  renderDetail();
+ }catch(e){$('auto').checked=false;analysis=null;dataset=null;drawChart();notice('connection',e.message,'error');status('조회 실패','bad');notice('signals','현재 데이터가 확인되지 않았습니다.','error');notice('risk','위험 계산 보류','warn');$('metrics').innerHTML=metric('5분 확정 종가','—')+metric('15분 추세','—')+metric('거래량 배수','—')+metric('Taker 매수 비중','—');$('context').innerHTML=metric('ATR(5m)','—')+metric('RSI(14)','—')+metric('최근 12봉 CVD 변화','—')+metric('스프레드','—');$('contextNote').textContent='';$('timeLabel').textContent='확인 불가';$('dataLabel').textContent='데이터 없음'}
+ finally{setBusy(false);$('symbol').disabled=mode()!=='live'}
+}
+function renderDetail(){
+ legacyVisible();
+ legacyVisible();
+ if(!analysis||!dataset)return;
+ const z=analysis.x.at(-1),long=z.long,short=dataset.market==='Perp'?z.short:[],g=gate(z,dataset,quote);
+ $('assetTitle').textContent=dataset.symbol;$('dataLabel').textContent=dataset.source==='live'?'LIVE MARKET · 확정봉':dataset.source==='demo'?'가상 데이터':'과거 CSV';
+ $('timeLabel').textContent='봉 종료 '+KST(z.t);
+ $('metrics').innerHTML=metric('5분 확정 종가',fmt(z.c,5))+metric('15분 방향',z.trend===1?'LONG':z.trend===-1?'SHORT':'중립',z.trend===1?'up':z.trend===-1?'down':'')+metric('거래량 배수',fmt(z.volRatio,2)+'×')+metric('Taker 매수 비중',fmt(z.taker*100,1)+'%');
+ const arr=[...long.map(k=>'LONG · '+E.names[k]),...short.map(k=>'SHORT · '+E.names[k])];
+ if(dataset.source==='live'&&g!=='후보 확인')notice('signals',g+' — 현재 진입 후보 확인 보류. '+(arr.length?'확정봉 연구 셋업: '+arr.join(' / '):''),'warn');
+ else if(arr.length)notice('signals',(dataset.source==='live'?'확정봉 셋업 후보: ':'참고 셋업: ')+arr.join(' / '),'ok');
+ else notice('signals','현재 완성된 셋업 없음'+(z.watchLong||(dataset.market==='Perp'&&z.watchShort)?' · 박스 돌파 임박':''),'');
+ let data=metric('ATR(5m)',fmt(z.atr,5))+metric('RSI(14)',fmt(z.rsi,1))+metric('최근 12봉 CVD 변화',fmt(z.delta12,0))+metric('현재 스프레드',quote?fmt(quote.spread,2)+' bps':'—');
+ if(dataset.market==='Perp')data+=metric('Mark Price',fmt(ctx.mark,5))+metric('Funding Rate',fmt(ctx.funding,4)+'%')+metric('Open Interest',fmt(ctx.oi,2))+metric('OI 30분 변화',fmt(ctx.oi30,2)+'%');
+ $('context').innerHTML=data;
+ $('contextNote').textContent=(dataset.market==='Perp'?'다음 펀딩: '+KST(ctx.next)+' · OI 표본: '+KST(ctx.oiTime)+'. ':'')+(ctx.errors||[]).join(' / ');
+ renderRisk();drawChart();
+}
+function renderRisk(){
+ if(!analysis||!dataset)return;
+ const z=analysis.x.at(-1),side=Number($('side').value),p=E.plan(z,side,cfg);
+ if(!p){notice('risk','구조적 손절 거리 또는 ATR 조건 미충족 — 수량 계산 보류.','warn');return}
+ const r=E.quoteRisk(p.entry,p.stop,p.target,side,cfg),budget=Number($('budget').value),equity=Number($('equity').value);
+ let html=metric('기준 종가',fmt(p.entry,5))+metric('참고 손절',fmt(p.stop,5))+metric('비용 전 목표',fmt(p.target,5))+metric('비용 반영 손익비',r.loss>0?fmt(r.reward/r.loss,2)+' R':'—');
+ if(budget>0&&r.loss>0&&F(budget)&&!(equity>0&&budget>=equity)){let qty=budget/r.loss;if(dataset.market==='Spot'){if(!(equity>0)){qty=NaN}else qty=Math.min(qty,equity/(r.entry*(1+cfg.fee/10000)))}
+  html+=metric('이론상 수량 상한',fmt(qty,6))+metric('명목 노출 (USDT)',fmt(qty*r.entry,2))+metric('명목액/총 자금',equity>0?fmt(qty*r.entry/equity,2)+'x':'—')}
+ $('risk').className='notice';$('risk').innerHTML='<div class="grid">'+html+'</div><div class="small">손절 거리 '+fmt(p.distancePct,3)+'% · '+fmt(p.distanceATR,2)+' ATR. '+(budget>=equity&&equity>0&&budget>0?'입력 손실 한도가 총자금 이상입니다. 재검토하세요.':'')+(dataset.market==='Spot'&&budget>0&&!(equity>0)?'현물 수량 계산에는 사용 가능 총자금도 입력하세요.':'')+'</div>';
+}
+function drawChart(){
+ const canvas=$('chart'),W=canvas.clientWidth,H=canvas.clientHeight;if(W<20||H<20)return;
+ const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);const c=canvas.getContext('2d');c.scale(ratio,ratio);c.fillStyle='#0a1320';c.fillRect(0,0,W,H);c.font='11px system-ui';c.fillStyle='#94a6bf';
+ if(!analysis){c.textAlign='center';c.fillText('확정봉 데이터를 불러오세요',W/2,H/2);return}
+ const p=(tf==='5m'?analysis.x:analysis.t).slice(-150),valid=p.filter(r=>F(r.c));if(!valid.length)return;
+ const left=9,right=W<500?65:82,top=15,bottom=25,plotW=W-left-right,priceH=(H-bottom)*.65,volY=priceH+17,volH=(H-bottom)*.13,cvdY=volY+volH+12,cvdH=H-bottom-cvdY;
+ let lo=Math.min(...valid.map(v=>v.l)),hi=Math.max(...valid.map(v=>v.h));for(const r of valid){for(const k of ['e9','e21','e50',...(tf==='5m'?['pivotHigh','pivotLow']:['e3'])])if(F(r[k])){lo=Math.min(lo,r[k]);hi=Math.max(hi,r[k])}}
+ const pad=(hi-lo||hi*.005)*.07;lo-=pad;hi+=pad;
+ const xx=i=>left+(i+.5)*plotW/p.length,yy=v=>top+(hi-v)/(hi-lo)*(priceH-top);
+ c.textAlign='left';c.lineWidth=1;
+ for(let i=0;i<=5;i++){const y=top+(priceH-top)*i/5;c.strokeStyle='#213047';c.beginPath();c.moveTo(left,y);c.lineTo(W-right,y);c.stroke();c.fillStyle='#8fa3bb';c.fillText(fmt(hi-(hi-lo)*i/5,hi<1?5:2),W-right+5,y+4)}
+ const bw=Math.max(1,Math.min(10,plotW/p.length*.66));
+ for(let i=0;i<p.length;i++){const r=p[i];if(!F(r.c))continue;c.strokeStyle=c.fillStyle=r.c>=r.o?'#38d6a5':'#f16f81';c.beginPath();c.moveTo(xx(i),yy(r.h));c.lineTo(xx(i),yy(r.l));c.stroke();c.fillRect(xx(i)-bw/2,Math.min(yy(r.o),yy(r.c)),bw,Math.max(1,Math.abs(yy(r.o)-yy(r.c))));
+  if((tf==='5m'&&(r.long?.length||(dataset.market==='Perp'&&r.short?.length)))||(tf==='15m'&&(r.cross===1||(dataset.market==='Perp'&&r.cross===-1)))){const l=tf==='15m'?r.cross===1:r.long.length>0,y=yy(l?r.l:r.h)+(l?7:-7);c.fillStyle=l?'#38d6a5':'#f16f81';c.beginPath();c.moveTo(xx(i),y+(l?-5:5));c.lineTo(xx(i)-4,y+(l?3:-3));c.lineTo(xx(i)+4,y+(l?3:-3));c.fill()}
+ }
+ function path(k,color,yfn,dash=[]){c.strokeStyle=color;c.lineWidth=1.4;c.setLineDash(dash);c.beginPath();let started=false;for(let i=0;i<p.length;i++){const v=p[i][k];if(!F(v)){started=false;continue}const x=xx(i),y=yfn(v);if(!started){c.moveTo(x,y);started=true}else c.lineTo(x,y)}c.stroke();c.setLineDash([])}
+ path('e9','#f0ba65',yy);path('e21','#76b7ff',yy);path('e50','#b39afc',yy);if(tf==='15m')path('e3','#f6a4d0',yy);if(tf==='5m'){path('pivotHigh','#7e92a8',yy,[4,4]);path('pivotLow','#7e92a8',yy,[4,4])}
+ const vmax=Math.max(1,...valid.map(r=>r.v));for(let i=0;i<p.length;i++){const r=p[i];if(!F(r.v))continue;const h=volH*r.v/vmax;c.fillStyle=r.c>=r.o?'#277b69':'#783c4d';c.fillRect(xx(i)-bw/2,volY+volH-h,bw,h)}
+ const cv=p.map(r=>r.cvd).filter(F);if(cv.length){let min=Math.min(...cv),max=Math.max(...cv);if(max===min)max=min+1;path('cvd','#38bda8',v=>cvdY+(max-v)/(max-min)*cvdH)}
+ c.fillStyle='#94a6bf';c.fillText('VOL',W-right+5,volY+9);c.fillText('CVD',W-right+5,cvdY+9);const step=Math.max(1,Math.floor(p.length/(W<500?3:6)));
+ c.textAlign='center';for(let i=0;i<p.length;i+=step){let s=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(p[i].t));c.fillText(s,xx(i)+17,H-6)}
+}
+function table(id,headers,rows,symbolCol=null){
+ if(!rows.length){$(id).innerHTML='<div class="empty">표시할 결과 없음</div>';return}
+ $(id).innerHTML='<table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr'+(symbolCol!==null?' data-symbol="'+esc(r[symbolCol])+'"':'')+'>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ if(symbolCol!==null)$(id).querySelectorAll('[data-symbol]').forEach(el=>el.onclick=()=>{$('symbol').value=el.dataset.symbol;legacyVisible();setTab('detail');detail()})
+}
+function download(name,headers,rows){
+ const v=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+ const blob=new Blob(['\ufeff'+[headers,...rows].map(r=>r.map(v).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500)
+}
+function renderScan(){
+ const list=$('onlyCandidates').checked?scanRows.filter(r=>r.long||r.short):scanRows;
+ $('scanMetrics').innerHTML=metric('조회 종목',scanRows.length)+metric('셋업 후보',scanRows.filter(r=>r.long||r.short).length)+metric('호가 통과',scanRows.filter(r=>r.status==='후보 확인').length)+metric('지연/오류',scanRows.filter(r=>r.status!=='후보 확인'&&r.status!=='관망').length);
+ table('scanTable',['종목','LONG','SHORT','15m 방향','임박','상태','가격','거래량 배수','손절(%)','스프레드 bps','봉 종료'],list.map(r=>[r.symbol,r.long||'',r.short||'',r.trend||'',r.watch||'',r.status,fmt(r.price,5),fmt(r.vol,2),fmt(r.stopPct,3),fmt(r.spread,2),KST(r.t)]),0)
+}
+async function scan(){
+ if(frozen()||busy)return;if(mode()!=='live'){$('scanStatus').textContent='시장 스캔에는 Binance 공개 API 모드가 필요합니다.';return}
+ setBusy(true);scanRows=[];renderScan();$('scanProgress').classList.remove('hidden');$('scanProgress').value=0;
+ try{
+  const m=market(),u=await getUniverse(m),manual=$('custom').value.toUpperCase().split(/[\s,]+/).filter(Boolean),allowed=new Set(u.map(r=>r.symbol));
+  const list=manual.length?[...new Set(manual)].filter(s=>allowed.has(s)).slice(0,30):u.filter(r=>r.volume>=Math.max(0,Number($('turnover').value))*1e6).slice(0,Number($('scanCount').value)).map(r=>r.symbol);
+  if(!list.length)throw Error('조건에 맞는 상장 종목 없음');const cutoff=await serverClock(m);
+  for(let i=0;i<list.length;i++){if(frozen())break;
+   const s=list[i];$('scanStatus').textContent=(i+1)+'/'+list.length+' · '+s;
+   try{
+    const rows=await candles(m,s,cutoff,600),z=E.signals(rows,cfg).x.at(-1),long=z.long,sh=m==='Perp'?z.short:[],candidate=long.length||sh.length;
+    let book=null,err='';if(candidate)try{book=await getBook(m,s)}catch(e){err=e.message;if(critical(e))throw e}
+    const g=candidate?gate(z,{source:'live',cutoff},book):z.t===cutoff?'관망':'데이터 지연';
+    const p=candidate?E.plan(z,long.length?1:-1,cfg):null;
+    scanRows.push({symbol:s,long:long.map(k=>E.names[k]).join(' / '),short:sh.map(k=>E.names[k]).join(' / '),trend:z.trend===1?'LONG':z.trend===-1?'SHORT':'중립',watch:z.watchLong?'LONG':z.watchShort&&m==='Perp'?'SHORT':'',status:err||g,price:z.c,vol:z.volRatio,stopPct:p?.distancePct,spread:book?.spread,t:z.t})
+   }catch(e){scanRows.push({symbol:s,status:e.message});if(critical(e)){$('scanStatus').textContent=e.message+' · 스캔 중단';renderScan();return}}
+   $('scanProgress').value=(i+1)/list.length;renderScan();
+  }$('scanStatus').textContent='스캔 완료 · '+KST(Date.now())+' · 스냅샷';status('직접 API 연결 정상','good')
+ }catch(e){$('scanStatus').textContent=e.message;status('스캔 실패','bad')}
+ finally{setBusy(false);$('symbol').disabled=mode()!=='live';$('scanProgress').classList.add('hidden')}
+}
+function compareSet(test,d){
+ if(d.market==='Spot'||d.symbol.endsWith('_PERP')){$('studyInfo').textContent='손절 비교는 선형 무기한 전용입니다.';return}
+ const L=+$('btLev').value,tick=d.source==='live'?catalog[d.symbol][2]:+$('btTick').value;
+ if(!Number.isInteger(L)||L<2||L>125||tick<0)throw Error('비교 레버리지와 틱 확인');
+ const a=Study.run(E,test,cfg,L,tick);
+ const rows=[];
+ for(const k of ['전체',...E.keys]){
+ const group=k==='전체'?a:a.filter(r=>r.key.split('+').includes(k));
+ for(const rule of ['base','margin']){
+ const t=Study.stats(group,rule);
+ rows.push([E.names[k]||k,rule==='base'?'구조':'110%',t.n,fmt(t.win,1),fmt(t.mean,3),fmt(t.pf,2),t.sl,t.recovered+' / '+t.red])
+ }}
+ table('paired',['신호','손절','건수','승률 %','평균 순손익 %','PF','손절 건수','회복 / 15분 손실'],rows);
+ $('studyInfo').textContent=d.symbol+' · '+L+'배 · 편도 비용 '+cfg.fee+' bp + 슬리피지 '+cfg.slip+' bp · '+cfg.hold+'봉 · 전체 기간 자료가 있는 신호만 사용 (거래량 0 제외). 개별 유형은 중복될 수 있습니다. 수량 계산기와 비용 설정은 별도입니다.'
+}
+async function runBT(){
+ if(frozen()||busy)return;setBusy(true);$('paired').innerHTML='';$('studyInfo').textContent='';$('btStatus').textContent='과거 확정봉 수집 및 전략 검증 중…';$('tradesWrap').classList.add('hidden');btRows=[];btTrades=[];$('btTable').innerHTML='<div class="empty">계산 중…</div>';
+ try{
+  const days=Number($('days').value),d=await loadData(days*288+180),res=E.signals(d.rows,cfg);
+  const test=d.source==='live'?res.x.slice(180):res.x;
+  if(!test.length)throw Error('검증에 사용할 데이터 부족');
+  compareSet(test,d);
+  for(const key of E.keys)for(const side of (d.market==='Perp'?[1,-1]:[1])){
+   const v=E.backtest(test,key,side,cfg);btRows.push({key,setup:E.names[key],side:side===1?'LONG':'SHORT',...v});btTrades.push(...v.trades)
+  }
+  $('btStatus').textContent=d.symbol+' · '+KST(test[0].t)+' ~ '+KST(test.at(-1).t)+(d.source==='demo'?' · 가상 데이터':d.source==='csv'?' · 과거 CSV':'');
+  table('btTable',['전략','방향','거래','승률 %','평균 R','합계 R','R 낙폭','PF','거절','누락','미청산'],btRows.map(v=>[v.setup,v.side,v.n,fmt(v.win,1),fmt(v.avg,2),fmt(v.total,2),fmt(v.mdd,2),fmt(v.pf,2),v.rejected,v.missing,v.pending]));
+  if(btTrades.length){$('tradesWrap').classList.remove('hidden');table('tradeTable',['전략','방향','신호','진입가','손절','목표','청산가','사유','R'],btTrades.slice(-200).map(t=>[t.setup,t.side,KST(t.signal),fmt(t.entry,5),fmt(t.stop,5),fmt(t.target,5),fmt(t.exit,5),t.reason,fmt(t.R,2)]))}
+ }catch(e){$('btStatus').textContent=e.message;$('btTable').innerHTML='<div class="empty">검증 실패</div>'}finally{setBusy(false);$('symbol').disabled=mode()!=='live'}
+}
+const specs=[['box','박스 5분봉 개수',6,24,2],['contraction','수축 후반/전반 최대',.4,1,.05],['minVol','최소 거래량 배수',1,3,.1],['minTaker','방향 Taker 비중 (0~1)',.5,.7,.01],['impulse','15m 선행 변화 (ATR)',0,4,.25],['maxExtension','피벗/호가 이격 최대 ATR',.2,1.5,.05],['maxEma','EMA21 최대 이격 ATR',.5,4,.25],['minStop','최소 손절 ATR',.1,1,.05],['maxStop','최대 손절 ATR',1,4,.25],['maxPct','최대 손절 가격변동 %',.2,5,.1],['rr','목표 R',1,4,.25],['fee','편도 수수료 bps',0,100,.5],['slip','편도 슬리피지 bps',0,100,.5],['hold','최대 보유 5분봉',6,96,1],['spread','최대 스프레드 bps',1,30,1]];
+function showCfg(){
+ $('settings').innerHTML=specs.map(([k,l,min,max,step])=>'<div><label for="cfg_'+k+'">'+esc(l)+'</label><input type="number" id="cfg_'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+cfg[k]+'"></div>').join('')+'<label class="checkbox"><input type="checkbox" id="cfg_flow" '+(cfg.useFlow?'checked':'')+'>Taker 방향 필터 사용</label>';
+}
+function applyCfg(){
+ const next={...cfg};for(const [k,l,min,max] of specs){const el=$('cfg_'+k),n=Number(el.value);if(!el.value||!F(n)||n<min||n>max){$('cfgStatus').textContent=l+' 설정 범위를 확인하세요.';return}next[k]=n}
+ if(!Number.isInteger(next.box)||next.box%2||!Number.isInteger(next.hold)||next.minStop>next.maxStop){$('cfgStatus').textContent='박스 기간은 짝수, 보유봉은 정수, 최소 손절은 최대 이하여야 합니다.';return}
+ next.useFlow=$('cfg_flow').checked;cfg=next;$('cfgStatus').textContent='적용됨 · 다시 조회하면 새 조건으로 분석합니다.';clearOutputs();
+}
+$('connect').onclick=()=>{setTab('detail');detail()};$('diagnose').onclick=diagnose;
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>setTab(b.dataset.tab);
+$('market').onchange=updateSource;$('source').onchange=updateSource;$('symbol').onchange=()=>{clearOutputs();$('assetTitle').textContent=symbol()};$('file').onchange=()=>clearOutputs();
+$('tf5').onclick=()=>{tf='5m';$('tf5').classList.add('activeTf');$('tf15').classList.remove('activeTf');drawChart()};
+$('tf15').onclick=()=>{tf='15m';$('tf15').classList.add('activeTf');$('tf5').classList.remove('activeTf');drawChart()};
+$('scanBtn').onclick=scan;$('onlyCandidates').onchange=renderScan;$('btBtn').onclick=runBT;
+for(const k of ['side','budget','equity'])$(k).oninput=renderRisk;
+$('downloadData').onclick=()=>{if(!analysis)return;download('crypto_5m.csv',['End','Open','High','Low','Close','Volume','QuoteVolume','TakerBuyQuote','EMA3','EMA9','EMA21','EMA50','ATR','Trend15','Long','Short'],analysis.x.filter(r=>F(r.c)).map(r=>[new Date(r.t).toISOString(),r.o,r.h,r.l,r.c,r.v,F(r.q)?r.q:'',F(r.b)?r.b:'',F(r.e3)?r.e3:'',F(r.e9)?r.e9:'',F(r.e21)?r.e21:'',F(r.e50)?r.e50:'',F(r.atr)?r.atr:'',r.trend,r.long.join('|'),dataset.market==='Perp'?r.short.join('|'):'']))};
+$('downloadScan').onclick=()=>{if(!scanRows.length)return;download('crypto_scan.csv',['Symbol','Long','Short','Trend','Watch','Status','Price','VolumeRatio','StopPct','SpreadBps','End'],scanRows.map(r=>[r.symbol,r.long,r.short,r.trend,r.watch,r.status,r.price,r.vol,r.stopPct,r.spread,F(r.t)?new Date(r.t).toISOString():'']))};
+$('downloadBT').onclick=()=>{if(!btTrades.length)return;download('crypto_trades.csv',['Setup','Side','Signal','EntryTime','ExitTime','Entry','Stop','Target','Exit','Reason','PnLPercent','R'],btTrades.map(t=>[t.setup,t.side,new Date(t.signal).toISOString(),new Date(t.entryTime).toISOString(),new Date(t.exitTime).toISOString(),t.entry,t.stop,t.target,t.exit,t.reason,t.pct,t.R]))};
+$('applyCfg').onclick=applyCfg;$('resetCfg').onclick=()=>{cfg={...E.defaults,fee:4};showCfg();clearOutputs();$('cfgStatus').textContent='기본 설정 복원됨'};
+new ResizeObserver(()=>requestAnimationFrame(drawChart)).observe($('chart'));
+autoTimer=setInterval(()=>{if($('auto').checked&&!document.hidden&&tab==='detail'&&mode()==='live'&&!busy)detail()},30000);
+const KEY='entry.guard.3', prefs='soxl.inputs.3';
+const frozen=()=> $('workspace').hidden;
+let state,failed=false;
+function persist(){
+ try{localStorage.setItem(KEY,JSON.stringify(state))}
+ catch{failClosed()}
+}
+function failClosed(){
+ failed=true;$('workspace').hidden=$('journal').hidden=$('settle').hidden=true;
+ $('guard').classList.add('block');$('phase').textContent='저장 불가 · 분석 잠금';
+ $('lockInfo').textContent='브라우저의 로컬 저장소 허용 여부를 확인하고 같은 주소에서 다시 여세요.';
+}
+const schedules={flex:[0,5,15,30,60,120],balanced:[5,15,30,60,120,240],strict:[15,30,60,120,240,720]};
+const day=t=>Math.floor((t+32400000)/86400000);
+function daily(){
+ const today=day(Date.now()),rows=state.log.filter(r=>day(r.time)===today&&F(r.pnl));
+ const net=+rows.reduce((n,r)=>n+r.pnl,0).toFixed(8);
+ return {today,net,count:rows.length,left:Math.max(0,Math.min(state.dayCap,state.dayCap+net))}
+}
+let lastDay,draft;
+function refreshGuard(){
+ if(failed)return;
+ try{
+ const now=Date.now(),raw=localStorage.getItem(KEY);
+ state=raw===null?{loss:0,until:0,active:false,log:[]}:JSON.parse(raw);
+ if(!Number.isInteger(state.loss)||state.loss<0||!F(state.until)||!Array.isArray(state.log)||typeof state.active!=='boolean')throw Error();
+ if(!(state.dayCap>0))state.dayCap=7;
+ if(!state.profile){state.profile='balanced';state.reason='이전 잠금';state.legacy=!!state.until;persist()}
+ if(!Object.hasOwn(schedules,state.profile))throw Error();
+ if(state.until && now>=state.until){state.until=0;if(state.legacy)state.loss=0;state.legacy=false;persist()}
+ const d=daily();lastDay=d.today;
+ if(d.left===0||d.count>=5){
+  const end=(d.today+1)*86400000-32400000;
+  if(end>state.until){state.until=end;state.reason='일일 한도';persist()}
+ }
+ if(failed)return;
+ const locked=state.until>now,blocked=locked||state.active;
+ if(blocked&&!frozen()){$('auto').checked=false;clearOutputs();$('price').value=$('held').value='';$('held').value='0';$('snapshot').textContent=''}
+ $('workspace').hidden=blocked;
+ $('guard').classList.toggle('block',blocked);
+ $('phase').textContent=locked?'신규 진입 잠금 · '+state.reason:state.active?'거래 중 · 결과 대기':'진입 분석 가능';
+ $('streak').innerHTML='연속 손실 '+state.loss+Array.from({length:6},(_,i)=>'<i class="'+(i<state.loss?'lost':'')+'"></i>').join('');
+ const sec=Math.ceil((state.until-now)/1000),schedule=schedules[state.profile];
+ const next=schedule[Math.min(state.loss,5)];
+ $('summaryLine').innerHTML='<span>오늘 '+d.count+' / 5회</span><span>순손익 '+fmt(d.net)+' USD</span><span>남은 손실 한도 '+fmt(d.left)+' USD</span>';
+ $('lockInfo').textContent=locked?'해제 '+KST(state.until)+' · '+[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':')+' 남음 · Binance에서 포지션과 보호 주문을 확인하세요.':state.active?'Binance에서 손절과 청산을 관리하세요. 전량 청산 후 결과를 입력하세요.':'다음 손실 시 '+next+'분 휴식 · 거래 시작 시 종료 기록 전까지 신호를 숨깁니다.';
+ $('dayCap').value=state.dayCap;$('dayCap').disabled=blocked||state.loss>0||d.count>0;
+ $('profile').value=state.profile;$('profile').disabled=blocked||state.loss>0;
+ $('steps').innerHTML=schedule.map((x,i)=>'<div class="'+(i===Math.min(5,state.loss)?'next':'')+'">'+(i+1)+(i===5?'+':'')+'패<b>'+x+'분</b></div>').join('');
+ $('manage').hidden=!(state.active&&state.plan);
+ if(state.active&&state.plan){
+  const v=state.plan;
+  $('planTitle').textContent=(v.sym||'SOXLUSDT')+' '+(v.side===1?'LONG':'SHORT')+' · 기준가 '+fmt(v.p)+' · 계획 '+v.q+' '+(v.unit||'SOXL');
+  $('stopNow').textContent='초기 손절 '+v.t+' → 현재 참고 손절 '+v.trail;
+ }
+ $('journal').hidden=locked;$('begin').hidden=$('pause').hidden=state.active;
+ if(locked)$('settle').hidden=true;
+ $('recent').innerHTML=state.log.slice(-10).reverse().map(r=>'<div>'+KST(r.time)+'　'+(r.pnl===null?'직접 잠금':esc(r.pnl)+' USD')+(r.liq?' · 강제 청산':'')+'</div>').join('')||'기록 없음';
+ if(!blocked)sizeDesk()
+ }catch{failClosed()}
+}
+function commit(change){
+ refreshGuard();if(failed||state.until)return;
+ change();persist();refreshGuard()
+}
+$('profile').onchange=()=>{const val=$('profile').value;commit(()=>{if(!state.active&&!state.loss&&Object.hasOwn(schedules,val))state.profile=val})};
+$('begin').onclick=()=>commit(()=>{if(state.active)return;
+ state.plan=mode()==='live'&&draft&&symbol()===draft.sym&&market()==='Perp'?{...draft,trail:draft.t}:null;
+ $('lastClose').value=$('lastAtr').value=$('trailMsg').textContent='';
+ state.active=true;$('settle').hidden=true});
+$('record').onclick=()=>{$('settle').hidden=false;$('outcome').focus()};
+$('cancel').onclick=()=>{$('settle').hidden=true};
+$('outcome').onchange=()=>{$('amount').disabled=$('outcome').value==='0'};
+$('tighten').onclick=()=>commit(()=>{
+ const v=state.plan,c=Number($('lastClose').value),a=Number($('lastAtr').value);
+ if(!state.active||!v)return;
+ const msg=$('trailMsg');
+ if(![a,c].every(F)||a<=0||c<=0){msg.textContent='종가와 ATR을 확인하세요.';return}
+ if(v.side*(c-v.trail)<=0){msg.textContent='손절선 도달 또는 이탈 · Binance에서 체결 상태를 확인하세요.';return}
+ const next=(v.side===1?Math.floor:Math.ceil)((c-v.side*3*a)/(v.tick||.01))*(v.tick||.01);
+ if(v.side*(next-v.trail)>0){v.trail=Number(next.toPrecision(12));msg.textContent='참고 손절 갱신 '+KST(Date.now())}
+ else msg.textContent='기존 손절 유지';
+});
+function logResult(pnl,liq=false){
+ const now=Date.now();
+ state.log.push({time:now,pnl,liq});state.log=state.log.slice(-100);
+ if(pnl<0)state.loss++;else if(pnl>0)state.loss=0;
+ const d=daily();
+ let minutes=pnl<0?schedules[state.profile][Math.min(5,state.loss-1)]:0;
+ state.reason=state.loss+'연패';
+ if(pnl===null||liq||!d.left){minutes=1440;state.reason=liq?'강제 청산':pnl===null?'직접 잠금':'일일 손실 한도'}
+ state.until=minutes?now+minutes*60000:0;
+ state.plan=null;state.active=false;$('settle').reset();$('amount').disabled=false;$('settle').hidden=true;
+}
+$('settle').onsubmit=e=>{
+ e.preventDefault();const sign=$('outcome').value,pnl=sign==='0'?0:(sign==='liq'?-1:Number(sign))*Number($('amount').value);
+ if(!sign||!F(pnl)||(sign!=='0'&&!pnl))return;
+ if(confirm('순손익 '+pnl+' USD를 기록할까요? 기록 후 취소할 수 없습니다.'))commit(()=>logResult(pnl,sign==='liq'))
+};
+$('pause').onclick=()=>{if(confirm('24시간 잠금 · 조기 해제할 수 없습니다.'))commit(()=>logResult(null))};
+window.addEventListener('storage',e=>{if(e.key===KEY||!e.key){$('settle').hidden=true;refreshGuard()}});
+window.addEventListener('pageshow',refreshGuard);
+setInterval(()=>{if(state?.until||lastDay!==day(Date.now()))refreshGuard()},1000);
+$('dayCap').onchange=()=>{const v=+$('dayCap').value;commit(()=>{if(!daily().count&&!state.active&&!state.loss&&F(v)&&v>=.01)state.dayCap=v})};
+function rules(v){
+ const f=Object.fromEntries(v.filters.map(r=>[r.filterType,r])),a=f.LOT_SIZE,b=f.MARKET_LOT_SIZE||a;
+ return [v.baseAsset,v.quoteAsset,+f.PRICE_FILTER.tickSize,Math.max(+a.stepSize,+b.stepSize),Math.max(+a.minQty,+b.minQty),Math.min(+a.maxQty,+b.maxQty),Number(f.MIN_NOTIONAL?.notional||0),Number(v.contractSize||0)]
+}
+const checked=new Set();
+function ingest(info,coin){
+ for(const k of Object.keys(catalog))if(!!catalog[k][7]===coin)delete catalog[k];
+ for(const v of info.symbols){
+  if((v.status||v.contractStatus)!=='TRADING'||!['PERPETUAL','TRADIFI_PERPETUAL'].includes(v.contractType)||!['USD','USDT','USDC'].includes(v.quoteAsset))continue;
+  catalog[v.symbol]=rules(v);checked.add(v.symbol)
+ }
+}
+const prec=x=>Math.max(0,-Number(x.toExponential().split('e')[1]));
+const fields=['dir','lev','price','want','held','wallet','openFee','exitFee','slipBp','exposure','liqPrice'];
+let previousSymbol='';
+function sizeDesk(){
+ draft=null;
+ const sym=symbol(),spec=catalog[sym],msg=$('hint');
+ if(sym!==previousSymbol){
+  for(const k of ['price','want','liqPrice'])$(k).value='';
+  $('held').value='0';$('snapshot').textContent='';previousSymbol=sym
+ }
+ $('contract').textContent=sym+' · PERP';$('units').textContent='—';$('room').textContent=$('breakdown').textContent=$('filters').textContent=$('unitName').textContent='';
+ if(!Object.hasOwn(catalog,sym)||!spec){msg.textContent='지원 종목을 선택하거나 거래소 규격을 갱신하세요.';return}
+ const [asset,quote,tick,step,min,max,minValue,face]=spec,unit=face?asset+' 계약':asset,dp=prec(step),pp=prec(tick);
+ const qty=x=>fmt(x,dp)+' '+unit;
+ $('filters').textContent=(checked.has(sym)?'API 확인':'저장 규격 · 2026-12-21')+' · 가격 틱 '+tick+' · 수량 단위 '+step+' · 최소 '+min+' · 최소 명목 '+minValue+' '+quote+(face?' · 계약당 '+face+' USD':'');
+ $('unitName').textContent=unit;$('want').step=$('held').step=String(step);$('units').textContent='— '+unit;
+ const [side,L,p,want,h,w,a,b,s,n,liq]=fields.map(k=>+$(k).value);
+ if(!p){msg.textContent='진입가를 입력하세요.';return}
+ const aligned=(v,q)=>Math.abs(v/q-Math.round(v/q))<1e-6;
+ if(!fields.every(k=>F(+$(k).value)&&($(k).value!==''||['want','liqPrice'].includes(k)))||!Number.isInteger(L)||L<2||L>125||Math.min(w,n,p)<=0||Math.min(a,b,s,h,want,liq)<0||Math.max(a,b,s)>1000||!aligned(h,step)||!aligned(want,step)||($('want').value!==''&&want<=0)){
+ msg.textContent='레버리지 2~125배와 수량 단위 '+step+' 및 입력값을 확인하세요.';return}
+ const t=Study.stop(p,side,L,tick,!!face),value=face||p;
+ if(t<=0||side*(p-t)<=0){msg.textContent='가격 틱 안에서 유효한 손절가를 계산할 수 없습니다.';return}
+ const blocked=liq>0&&side*(t-liq)<=0;
+ const priceLoss=face?face*Math.abs(p/t-1):Math.abs(p-t);
+ const cost=(value*(a+s)+(face?face*p/t:t)*(b+s))/10000,per=priceLoss+cost;
+ const bound=Math.min(w*L/value,n/value,daily().left/per,max);
+ let q=blocked?0:+(Math.floor(bound/step+1e-9)*step).toFixed(dp);
+ if(q<min||q*value<minValue)q=0;
+ const delta=+(q-h).toFixed(dp),sample=want||q||h;
+ $('units').textContent=qty(q);
+ $('room').style.color=blocked||h>q||want>q?'var(--red)':'var(--text)';
+ $('room').textContent=blocked?'청산가가 손절보다 가깝습니다. 진입 보류':h>q?'현재 초과 '+qty(h-q):want>q?'계획 초과 '+qty(want-q):q===0?'최소 주문 불충족':delta<min||delta*value<minValue?'추가 주문 여유 없음':'추가 가능 상한 '+qty(delta);
+ const rows=[['손절 기준가',fmt(t,pp)+' '+quote],['계산 대상',qty(sample)],['명목 금액',fmt(sample*value,3)],['최초 증거금',fmt(sample*value/L,4)],['가격 손실',fmt(sample*priceLoss,4)],['수수료·슬리피지',fmt(sample*cost,4)],['예상 총손실',fmt(sample*per,4)],['상한 수량의 총손실',fmt(q*per,4)]];
+ if(face)rows.push(['가격 손실 · 코인',fmt(sample*priceLoss/p,8)+' '+asset]);
+ $('breakdown').innerHTML=rows.map(([k,v])=>'<div>'+k+'<b>'+esc(v)+'</b></div>').join('');
+ const tooSmall=sample<min||sample*value<minValue||sample<h||(sample>h&&((sample-h+1e-12)<min||(sample-h)*value+1e-9<minValue));
+ msg.textContent=(tooSmall?'최소 주문·보유 수량 확인 필요. ':'')+(liq?'청산가 수동 비교. ':'청산가 미확인. ')+(face?'코인 손실은 진입가 기준 USD 환산. ':'금액은 '+quote+'. ')+'틱은 진입가 쪽으로 반올림합니다.';
+ if(!blocked&&!tooSmall&&sample<=q)draft={side,p,t,q:sample,unit,sym,tick}
+}
+const remember=['wallet','openFee','exitFee','slipBp','exposure','lev'];
+for(const k of fields)$(k).oninput=()=>{
+ if(k==='lev'&&!busy)$('btLev').value=$('lev').value;
+ if(['price','dir'].includes(k))$('snapshot').textContent='수동 입력';
+ if(remember.includes(k))try{localStorage.setItem('sizing6',JSON.stringify(Object.fromEntries(remember.map(j=>[j,$(j).value]))))}catch{failClosed()}
+ sizeDesk()
+};
+$('rulesBtn').onclick=async()=>{
+ try{await loadRules(symbol());sizeDesk();$('snapshot').textContent='거래소 규격 갱신 완료'}
+ catch(e){$('snapshot').textContent='규격 갱신 실패 · '+e.message}
+};
+$('pull').onclick=()=>{
+ if(frozen())return;
+ const z=analysis?.x.at(-1),side=Number($('dir').value);
+ if(!z||!(side===1?z.long:z.short).length||gate(z,dataset,quote)!=='후보 확인'||dataset.symbol!==symbol()||dataset.source!=='live'||Math.abs(Date.now()-z.t)>300000||busy){
+ $('price').value='';$('snapshot').textContent='최근 확정봉에서 해당 방향의 유효한 후보가 없습니다.';sizeDesk();return}
+ $('price').value=String(z.c);$('snapshot').textContent='확정봉 '+KST(z.t)+' · 고정된 종가입니다.';sizeDesk()
+};
+try{const saved=JSON.parse(localStorage.getItem('sizing6')||localStorage.getItem(prefs)||'{}');for(const k of remember)if(typeof saved[k]==='string')$(k).value=saved[k]}catch{failClosed()}
+$('btLev').value=$('lev').value;
+refreshGuard();
+
+
+function legacyVisible(){
+ const soxl=market()==='Perp'&&mode()==='live';sizeDesk();
+ $('legacy').hidden=soxl;$('desk').hidden=!soxl;
+}
+for(const id of ['symbol','market','source'])$(id).addEventListener('change',legacyVisible);
+$('symbol').addEventListener('input',()=>{clearOutputs();legacyVisible()});for(const k of ['btLev','btTick','days'])$(k).addEventListener('input',()=>{$('paired').innerHTML='';$('studyInfo').textContent='설정 변경 · 다시 실행하세요.'});
+listRules();legacyVisible();showCfg();drawChart();
+})();
+
+</script></body></html>

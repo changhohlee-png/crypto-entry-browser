@@ -1,0 +1,28 @@
+<section id="guard">
+<div class="charthead"><div><b class="kicker">SESSION　/　KST</b><h2 id="phase" role="status">기록 확인 중</h2></div><div id="streak"></div></div>
+<div id="lockInfo" class="small"></div>
+<div class="row" id="journal" hidden>
+<button id="begin">거래 시작</button>
+<button id="record" class="primary">종료 기록</button>
+<button id="pause">24시간 잠금</button>
+</div>
+<div id="manage" class="ticket" hidden>
+<b id="planTitle"></b><p id="stopNow"></p>
+<div class="fields"><label>최근 15m 확정 종가<input type="number" id="lastClose" step=".01"></label><label>해당 시점 5m ATR(14)<input type="number" id="lastAtr" step="any"></label></div>
+<button id="tighten">추적 손절 계산 · 저장</button>
+<div class="small" id="trailMsg"></div><div class="small">수동 모의 추적 · 15분마다 종가 ± 3 ATR을 확인하고 유리한 쪽으로만 조입니다. 거래소 주문은 변경되지 않습니다.</div></div>
+<form id="settle" hidden>
+<label for="amount">전량 청산 후 순손익 (USDT) · 수수료와 펀딩 포함</label>
+<div class="row"><select id="outcome" required><option value="">결과 선택</option><option value="-1">손실 −</option><option value="1">수익 +</option><option value="liq">강제 청산</option><option value="0">본전</option></select>
+<input type="number" min="0.00000001" step="any" required id="amount" placeholder="절대 금액" inputmode="decimal" aria-label="순손익 절대 금액">
+<button class="primary">기록 확정</button><button type="button" id="cancel">취소</button></div>
+</form>
+<div id="summaryLine"></div>
+<details><summary>휴식 시간 · 거래 기록</summary>
+<label>연속 손실별 휴식<select id="profile"><option value="flex">Flexible</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></label>
+<div id="steps"></div>
+<p class="small">첫 손실부터 설정 고정 · 수익 시 연패 초기화, 본전은 유지합니다. 휴식 후에도 연패 횟수는 유지됩니다. 6연패 이후에는 마지막 단계를 반복합니다. 하루 5회 종료 시 KST 자정까지, 당일 순손실 7 USDT 또는 강제 청산 시 24시간 잠급니다. 거래 시작 후 전량 청산 시 한 번만 기록하세요.</p>
+<div id="recent" class="small"></div></details>
+<div class="small">직접 기록 · 이 브라우저에서만 적용됩니다. Binance 주문은 별도로 차단하세요. <a target="_blank" rel="noopener" href="https://www.binance.com/en/support/faq/detail/ad7fd07f63a64954a6d6e9257d16adcc">Binance Cooling Period ↗</a></div>
+</section>
+<div id="workspace" hidden>

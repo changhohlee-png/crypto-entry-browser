@@ -1,0 +1,35 @@
+[hidden]{display:none!important}
+#guard{border-left:4px solid var(--green)}
+#guard.block{border-color:var(--red)}
+#guard a,.kicker{color:var(--cyan)}
+.kicker{font-size:11px;letter-spacing:1.4px}
+#guard h2,#desk h2{margin:6px 0}
+#guard .small,#desk .small{line-height:1.65;margin-top:7px}
+#guard details,#desk details{margin:10px 0;font-size:13px;color:var(--muted)}
+#guard .row{margin-top:10px}
+#settle input,#settle select{width:135px}
+#streak{font-weight:700;font-variant-numeric:tabular-nums}
+#streak i{display:inline-block;margin-left:6px;width:18px;height:7px;border-radius:5px;background:var(--line)}
+#streak i.lost{background:var(--red)}
+#pause{color:var(--red)}
+.split,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields{gap:10px;margin-top:9px}
+.fields label{margin:0;min-width:0}
+.fields input,.fields select{margin-top:5px;font-size:16px;min-width:0}
+.ticket{background:var(--bg);padding:16px;border-radius:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#units{display:block;font-size:clamp(26px,4vw,42px);margin:6px 0;color:var(--cyan)}
+#room{font-weight:700;margin-bottom:10px}
+#breakdown div{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+@media(max-width:740px){.split{grid-template-columns:1fr}#guard .charthead,#desk .charthead{flex-wrap:wrap}#guard button{font-size:13px;padding:10px}}
+#summaryLine,#steps,#pathway{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;color:var(--muted);font-size:13px}
+#summaryLine span,#steps div,#pathway div{border:1px solid var(--line);padding:10px;border-radius:10px;background:var(--bg)}
+#pathway strong,#steps b{display:block;margin-top:6px;font-size:18px}
+#steps{grid-template-columns:repeat(6,1fr)}
+#steps .next{border-color:var(--gold);color:var(--gold)}
+#profile{max-width:240px;margin:10px}
+#guard{padding-bottom:10px}
+@media(max-width:620px){#steps{grid-template-columns:repeat(3,1fr)}#pathway strong{font-size:14px}#summaryLine,#pathway{font-size:11px}#summaryLine span,#pathway div{padding:7px}}
+#manage{margin:12px 0}
+#manage button{margin:12px 0}
+#status{flex-shrink:0;max-width:36%}
+#desk .small{line-height:1.55}
